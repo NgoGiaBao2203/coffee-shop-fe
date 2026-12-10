@@ -1,9 +1,15 @@
+import { formatPrice } from '@/utils/formatPrice';
 import type { ForecastPointItem, ForecastRange } from './types';
 
 // "2026-11-01" -> "11/2026" (parsed by hand so the time zone can not shift the month)
 export function formatMonth(month: string): string {
   const [year, monthNumber] = month.split('-');
   return `${monthNumber}/${year}`;
+}
+
+// Whole dong: forecasts are stored with decimals so the 3-month total stays exact
+export function formatRevenue(value: number): string {
+  return formatPrice(Math.round(value));
 }
 
 // Short axis values, e.g. 4.120.000 -> "4,1 Tr"

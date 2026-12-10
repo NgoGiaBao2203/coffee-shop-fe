@@ -1,8 +1,7 @@
 import { Table, Tag, type TableColumnType } from 'antd';
 import { useTranslation } from 'react-i18next';
-import { formatPrice } from '@/utils/formatPrice';
 import type { ForecastPointItem } from '../types';
-import { formatMonth } from '../utils';
+import { formatMonth, formatRevenue } from '../utils';
 import { ForecastChangeText } from './ForecastChangeText';
 
 const PAGE_SIZE = 15;
@@ -68,7 +67,7 @@ export function ForecastPointTable({ points }: ForecastPointTableProps) {
       dataIndex: 'revenue',
       title: t('forecasts.revenue'),
       align: 'right',
-      render: (val: number) => <span className="tabular-nums">{formatPrice(val)}</span>,
+      render: (val: number) => <span className="tabular-nums">{formatRevenue(val)}</span>,
     },
     {
       key: 'change',

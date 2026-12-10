@@ -1,9 +1,8 @@
 import { useMemo } from 'react';
 import { Line, type LineConfig } from '@ant-design/charts';
 import { useTranslation } from 'react-i18next';
-import { formatPrice } from '@/utils/formatPrice';
 import type { ForecastPointItem, ForecastPointKind } from '../types';
-import { formatCompact, formatDay, formatMonth, todayInVietnam } from '../utils';
+import { formatCompact, formatDay, formatMonth, formatRevenue, todayInVietnam } from '../utils';
 import {
   AXIS_TEXT_COLOR,
   CHART_HEIGHT,
@@ -91,7 +90,7 @@ export function ForecastLinePlot({ points, asOf }: ForecastLinePlotProps) {
         ? `<div style="color:${AXIS_TEXT_COLOR}">${t('forecasts.partialNote')}</div>`
         : '';
       return `<div style="padding:4px 2px;font-size:12px;white-space:nowrap">
-        <div style="font-size:14px;font-weight:600;color:${TEXT_COLOR}">${formatPrice(point.revenue)}</div>
+        <div style="font-size:14px;font-weight:600;color:${TEXT_COLOR}">${formatRevenue(point.revenue)}</div>
         <div style="display:flex;align-items:center;gap:8px;color:${AXIS_TEXT_COLOR}">
           <span style="width:16px;border-top:2px ${dash} ${SERIES_COLOR}"></span>
           ${kindLabel(point.kind)} · ${formatMonth(point.month)}

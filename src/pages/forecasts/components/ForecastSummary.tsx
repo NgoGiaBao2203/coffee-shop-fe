@@ -1,8 +1,7 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { formatPrice } from '@/utils/formatPrice';
 import type { ForecastPointItem } from '../types';
-import { dayBefore, formatDay, formatMonth, todayInVietnam } from '../utils';
+import { dayBefore, formatDay, formatMonth, formatRevenue, todayInVietnam } from '../utils';
 import { ForecastChangeText } from './ForecastChangeText';
 
 interface ForecastSummaryProps {
@@ -11,6 +10,14 @@ interface ForecastSummaryProps {
   // Run date (yyyy-MM-dd): actual revenue covers sales before this day
   readonly asOf: string | null;
 }
+
+// One column per tile on wide screens, so a hidden tile never leaves an empty slot
+const WIDE_COLUMNS: Record<number, string> = {
+  1: 'lg:grid-cols-1',
+  2: 'lg:grid-cols-2',
+  3: 'lg:grid-cols-3',
+  4: 'lg:grid-cols-4',
+};
 
 interface Tile {
   key: string;
@@ -38,14 +45,14 @@ export function ForecastSummary({ points, asOf }: ForecastSummaryProps) {
     tiles.push({
       key: 'lastFull',
       label: t('forecasts.summaryLastFull', { month: formatMonth(lastFull.month) }),
-      value: formatPrice(lastFull.revenue),
+      value: formatRevenue(lastFull.revenue),
     });
   }
   if (current) {
     tiles.push({
       key: 'current',
       label: t('forecasts.summaryCurrent', { month: formatMonth(current.month) }),
-      value: formatPrice(current.revenue),
+      value: formatRevenue(current.revenue),
       note: t('forecasts.summaryUntil', { date: formatDay(dayBefore(runDay)) }),
     });
   }
@@ -57,7 +64,7 @@ export function ForecastSummary({ points, asOf }: ForecastSummaryProps) {
     tiles.push({
       key: 'next',
       label: t('forecasts.summaryNext', { month: formatMonth(next.month) }),
-      value: formatPrice(next.revenue),
+      value: formatRevenue(next.revenue),
       note:
         pct !== null && lastFull ? (
           <ForecastChangeText
@@ -71,7 +78,7 @@ export function ForecastSummary({ points, asOf }: ForecastSummaryProps) {
     tiles.push({
       key: 'total',
       label: t('forecasts.summaryTotal', { count: forecast.length }),
-      value: formatPrice(forecastTotal),
+      value: formatRevenue(forecastTotal),
       note: `${formatMonth(forecast[0].month)} – ${formatMonth(forecast[forecast.length - 1].month)}`,
     });
   }
@@ -80,7 +87,7 @@ export function ForecastSummary({ points, asOf }: ForecastSummaryProps) {
 
   // One tile per row on a phone: two columns there are too narrow for a full amount
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+    <div className={`grid grid-cols-1 sm:grid-cols-2 ${WIDE_COLUMNS[tiles.length]} gap-3`}>
       {tiles.map((tile) => (
         <div key={tile.key} className="rounded-lg border border-gray-200 px-4 py-3">
           <div className="text-xs text-gray-500">{tile.label}</div>
