@@ -1,0 +1,782 @@
+{
+  "cà phê sữa": [
+    {
+      "month": "2026-01-01",
+      "kind": "ACTUAL",
+      "revenue": 21412000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-02-01",
+      "kind": "ACTUAL",
+      "revenue": 19297000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-03-01",
+      "kind": "ACTUAL",
+      "revenue": 22510000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-04-01",
+      "kind": "ACTUAL",
+      "revenue": 23690000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-05-01",
+      "kind": "ACTUAL",
+      "revenue": 23866000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-06-01",
+      "kind": "ACTUAL",
+      "revenue": 25302000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-07-01",
+      "kind": "ACTUAL",
+      "revenue": 25010000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-08-01",
+      "kind": "ACTUAL",
+      "revenue": 22064000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-09-01",
+      "kind": "ACTUAL",
+      "revenue": 22830000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-10-01",
+      "kind": "ACTUAL",
+      "revenue": 22432000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-11-01",
+      "kind": "ACTUAL",
+      "revenue": 22384000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-12-01",
+      "kind": "ACTUAL",
+      "revenue": 6716000.0,
+      "isPartial": true
+    },
+    {
+      "month": "2027-01-01",
+      "kind": "FORECAST",
+      "revenue": 23950000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2027-02-01",
+      "kind": "FORECAST",
+      "revenue": 21971000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2027-03-01",
+      "kind": "FORECAST",
+      "revenue": 25345000.0,
+      "isPartial": false
+    }
+  ],
+  "bạc xỉu": [
+    {
+      "month": "2026-01-01",
+      "kind": "ACTUAL",
+      "revenue": 15821000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-02-01",
+      "kind": "ACTUAL",
+      "revenue": 13703000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-03-01",
+      "kind": "ACTUAL",
+      "revenue": 15625000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-04-01",
+      "kind": "ACTUAL",
+      "revenue": 16141000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-05-01",
+      "kind": "ACTUAL",
+      "revenue": 16998000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-06-01",
+      "kind": "ACTUAL",
+      "revenue": 16223000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-07-01",
+      "kind": "ACTUAL",
+      "revenue": 15976000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-08-01",
+      "kind": "ACTUAL",
+      "revenue": 15364000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-09-01",
+      "kind": "ACTUAL",
+      "revenue": 14335000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-10-01",
+      "kind": "ACTUAL",
+      "revenue": 14445000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-11-01",
+      "kind": "ACTUAL",
+      "revenue": 14721000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-12-01",
+      "kind": "ACTUAL",
+      "revenue": 4580000.0,
+      "isPartial": true
+    },
+    {
+      "month": "2027-01-01",
+      "kind": "FORECAST",
+      "revenue": 15190000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2027-02-01",
+      "kind": "FORECAST",
+      "revenue": 13755000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2027-03-01",
+      "kind": "FORECAST",
+      "revenue": 15675000.0,
+      "isPartial": false
+    }
+  ],
+  "latte": [
+    {
+      "month": "2026-01-01",
+      "kind": "ACTUAL",
+      "revenue": 14943000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-02-01",
+      "kind": "ACTUAL",
+      "revenue": 12684000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-03-01",
+      "kind": "ACTUAL",
+      "revenue": 13911000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-04-01",
+      "kind": "ACTUAL",
+      "revenue": 14860000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-05-01",
+      "kind": "ACTUAL",
+      "revenue": 15584000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-06-01",
+      "kind": "ACTUAL",
+      "revenue": 15687000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-07-01",
+      "kind": "ACTUAL",
+      "revenue": 14251000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-08-01",
+      "kind": "ACTUAL",
+      "revenue": 13250000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-09-01",
+      "kind": "ACTUAL",
+      "revenue": 12917000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-10-01",
+      "kind": "ACTUAL",
+      "revenue": 12660000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-11-01",
+      "kind": "ACTUAL",
+      "revenue": 12910000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-12-01",
+      "kind": "ACTUAL",
+      "revenue": 4211000.0,
+      "isPartial": true
+    },
+    {
+      "month": "2027-01-01",
+      "kind": "FORECAST",
+      "revenue": 12283000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2027-02-01",
+      "kind": "FORECAST",
+      "revenue": 10130000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2027-03-01",
+      "kind": "FORECAST",
+      "revenue": 10468000.0,
+      "isPartial": false
+    }
+  ],
+  "trà đào": [
+    {
+      "month": "2026-01-01",
+      "kind": "ACTUAL",
+      "revenue": 12119000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-02-01",
+      "kind": "ACTUAL",
+      "revenue": 10502000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-03-01",
+      "kind": "ACTUAL",
+      "revenue": 12607000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-04-01",
+      "kind": "ACTUAL",
+      "revenue": 12746000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-05-01",
+      "kind": "ACTUAL",
+      "revenue": 12678000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-06-01",
+      "kind": "ACTUAL",
+      "revenue": 12853000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-07-01",
+      "kind": "ACTUAL",
+      "revenue": 12479000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-08-01",
+      "kind": "ACTUAL",
+      "revenue": 12547000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-09-01",
+      "kind": "ACTUAL",
+      "revenue": 12136000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-10-01",
+      "kind": "ACTUAL",
+      "revenue": 11584000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-11-01",
+      "kind": "ACTUAL",
+      "revenue": 11514000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-12-01",
+      "kind": "ACTUAL",
+      "revenue": 3628000.0,
+      "isPartial": true
+    },
+    {
+      "month": "2027-01-01",
+      "kind": "FORECAST",
+      "revenue": 12027000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2027-02-01",
+      "kind": "FORECAST",
+      "revenue": 10655000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2027-03-01",
+      "kind": "FORECAST",
+      "revenue": 11886000.0,
+      "isPartial": false
+    }
+  ],
+  "cappuccino": [
+    {
+      "month": "2026-01-01",
+      "kind": "ACTUAL",
+      "revenue": 9129000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-02-01",
+      "kind": "ACTUAL",
+      "revenue": 8443000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-03-01",
+      "kind": "ACTUAL",
+      "revenue": 9293000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-04-01",
+      "kind": "ACTUAL",
+      "revenue": 9250000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-05-01",
+      "kind": "ACTUAL",
+      "revenue": 9813000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-06-01",
+      "kind": "ACTUAL",
+      "revenue": 9651000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-07-01",
+      "kind": "ACTUAL",
+      "revenue": 9992000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-08-01",
+      "kind": "ACTUAL",
+      "revenue": 9472000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-09-01",
+      "kind": "ACTUAL",
+      "revenue": 8499000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-10-01",
+      "kind": "ACTUAL",
+      "revenue": 8687000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-11-01",
+      "kind": "ACTUAL",
+      "revenue": 8911000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-12-01",
+      "kind": "ACTUAL",
+      "revenue": 2589000.0,
+      "isPartial": true
+    },
+    {
+      "month": "2027-01-01",
+      "kind": "FORECAST",
+      "revenue": 8651000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2027-02-01",
+      "kind": "FORECAST",
+      "revenue": 7438000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2027-03-01",
+      "kind": "FORECAST",
+      "revenue": 8047000.0,
+      "isPartial": false
+    }
+  ],
+  "americano": [
+    {
+      "month": "2026-01-01",
+      "kind": "ACTUAL",
+      "revenue": 8466000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-02-01",
+      "kind": "ACTUAL",
+      "revenue": 7515000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-03-01",
+      "kind": "ACTUAL",
+      "revenue": 7657000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-04-01",
+      "kind": "ACTUAL",
+      "revenue": 8450000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-05-01",
+      "kind": "ACTUAL",
+      "revenue": 8398000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-06-01",
+      "kind": "ACTUAL",
+      "revenue": 9163000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-07-01",
+      "kind": "ACTUAL",
+      "revenue": 8835000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-08-01",
+      "kind": "ACTUAL",
+      "revenue": 7898000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-09-01",
+      "kind": "ACTUAL",
+      "revenue": 7781000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-10-01",
+      "kind": "ACTUAL",
+      "revenue": 7754000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-11-01",
+      "kind": "ACTUAL",
+      "revenue": 7763000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-12-01",
+      "kind": "ACTUAL",
+      "revenue": 2512000.0,
+      "isPartial": true
+    },
+    {
+      "month": "2027-01-01",
+      "kind": "FORECAST",
+      "revenue": 7861000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2027-02-01",
+      "kind": "FORECAST",
+      "revenue": 6882000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2027-03-01",
+      "kind": "FORECAST",
+      "revenue": 7587000.0,
+      "isPartial": false
+    }
+  ],
+  "matcha latte": [
+    {
+      "month": "2026-01-01",
+      "kind": "ACTUAL",
+      "revenue": 6038000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-02-01",
+      "kind": "ACTUAL",
+      "revenue": 5494000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-03-01",
+      "kind": "ACTUAL",
+      "revenue": 5921000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-04-01",
+      "kind": "ACTUAL",
+      "revenue": 6305000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-05-01",
+      "kind": "ACTUAL",
+      "revenue": 6478000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-06-01",
+      "kind": "ACTUAL",
+      "revenue": 7020000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-07-01",
+      "kind": "ACTUAL",
+      "revenue": 6536000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-08-01",
+      "kind": "ACTUAL",
+      "revenue": 6704000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-09-01",
+      "kind": "ACTUAL",
+      "revenue": 6385000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-10-01",
+      "kind": "ACTUAL",
+      "revenue": 5870000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-11-01",
+      "kind": "ACTUAL",
+      "revenue": 6190000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-12-01",
+      "kind": "ACTUAL",
+      "revenue": 1981000.0,
+      "isPartial": true
+    },
+    {
+      "month": "2027-01-01",
+      "kind": "FORECAST",
+      "revenue": 6725000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2027-02-01",
+      "kind": "FORECAST",
+      "revenue": 6334000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2027-03-01",
+      "kind": "FORECAST",
+      "revenue": 7483000.0,
+      "isPartial": false
+    }
+  ],
+  "sinh tố bơ": [
+    {
+      "month": "2026-09-01",
+      "kind": "ACTUAL",
+      "revenue": 4760000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-10-01",
+      "kind": "ACTUAL",
+      "revenue": 4672000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-11-01",
+      "kind": "ACTUAL",
+      "revenue": 5218000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-12-01",
+      "kind": "ACTUAL",
+      "revenue": 1535000.0,
+      "isPartial": true
+    },
+    {
+      "month": "2027-01-01",
+      "kind": "FORECAST",
+      "revenue": 4981000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2027-02-01",
+      "kind": "FORECAST",
+      "revenue": 4395000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2027-03-01",
+      "kind": "FORECAST",
+      "revenue": 4883000.0,
+      "isPartial": false
+    }
+  ],
+  "__total__": [
+    {
+      "month": "2026-01-01",
+      "kind": "ACTUAL",
+      "revenue": 87928000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-02-01",
+      "kind": "ACTUAL",
+      "revenue": 77638000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-03-01",
+      "kind": "ACTUAL",
+      "revenue": 87524000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-04-01",
+      "kind": "ACTUAL",
+      "revenue": 91442000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-05-01",
+      "kind": "ACTUAL",
+      "revenue": 93815000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-06-01",
+      "kind": "ACTUAL",
+      "revenue": 95899000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-07-01",
+      "kind": "ACTUAL",
+      "revenue": 93079000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-08-01",
+      "kind": "ACTUAL",
+      "revenue": 87299000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-09-01",
+      "kind": "ACTUAL",
+      "revenue": 89643000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-10-01",
+      "kind": "ACTUAL",
+      "revenue": 88104000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-11-01",
+      "kind": "ACTUAL",
+      "revenue": 89611000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2026-12-01",
+      "kind": "ACTUAL",
+      "revenue": 27752000.0,
+      "isPartial": true
+    },
+    {
+      "month": "2027-01-01",
+      "kind": "FORECAST",
+      "revenue": 91668000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2027-02-01",
+      "kind": "FORECAST",
+      "revenue": 81560000.0,
+      "isPartial": false
+    },
+    {
+      "month": "2027-03-01",
+      "kind": "FORECAST",
+      "revenue": 91374000.0,
+      "isPartial": false
+    }
+  ]
+}

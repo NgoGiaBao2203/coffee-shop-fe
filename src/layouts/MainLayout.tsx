@@ -5,6 +5,7 @@ import {
   FileTextOutlined,
   AppstoreOutlined,
   LineChartOutlined,
+  FundOutlined,
   TeamOutlined,
   ShopOutlined,
   TableOutlined,
@@ -35,6 +36,7 @@ export function MainLayout() {
     { key: '/revenue', label: t('sidebar.revenues'), icon: <LineChartOutlined /> },
     { key: '/staff', label: t('sidebar.staffs'), icon: <TeamOutlined /> },
     { key: '/shop', label: t('sidebar.shops'), icon: <ShopOutlined /> },
+    { key: '/forecasts', label: t('sidebar.forecasts'), icon: <FundOutlined /> },
   ];
 
   const navItems = useNavItems(NAV_ITEMS);

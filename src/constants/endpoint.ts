@@ -37,6 +37,11 @@ export const ENDPOINT = {
   GET_REVENUES: '/revenues',
   EXPORT_REVENUES: '/revenues/export',
 
+  // Forecasts
+  GET_FORECAST_STATUS: '/forecasts/status',
+  GET_FORECAST_TRENDS: '/forecasts/trends',
+  GET_FORECAST_SERIES: '/forecasts/series',
+
   // Invoices
   GET_INVOICES: '/invoices',
   CREATE_INVOICE: '/invoice/create',

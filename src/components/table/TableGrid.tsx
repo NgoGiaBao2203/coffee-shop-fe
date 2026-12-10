@@ -50,6 +50,10 @@ export interface TableGridProps<T extends object> {
   /** Called when a data row is clicked */
   readonly onRowClick?: (record: T) => void;
   readonly pagination?: TablePaginationConfig | false;
+  /** Row density; defaults to antd's `large` so existing pages keep their look */
+  readonly size?: 'small' | 'middle' | 'large';
+  /** Extra class for a data row, e.g. to mark the row the page is showing details of */
+  readonly rowClassName?: (record: T) => string;
 }
 
 export function TableGrid<T extends object>({
@@ -71,6 +75,8 @@ export function TableGrid<T extends object>({
   scrollX,
   onRowClick,
   pagination,
+  size,
+  rowClassName,
 }: TableGridProps<T>) {
   const { t } = useTranslation();
 
@@ -168,9 +174,12 @@ export function TableGrid<T extends object>({
             if ((e.target as HTMLElement).closest('button')) return;
             onRowClick?.(record);
           },
-          className: onRowClick ? 'cursor-pointer' : '',
+          className: [onRowClick ? 'cursor-pointer' : '', rowClassName?.(record) ?? '']
+            .join(' ')
+            .trim(),
         })}
         bordered
+        size={size}
       />
 
       {showCustomPagination && (

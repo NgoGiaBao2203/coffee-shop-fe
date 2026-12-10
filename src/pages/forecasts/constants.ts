@@ -1,0 +1,12 @@
+// Look of the forecast chart, its legend and the chart box
+// One series in one hue (checked with the dataviz palette validator against the white surface)
+export const SERIES_COLOR = '#1677ff';
+export const SURFACE_COLOR = '#ffffff';
+export const GRID_COLOR = '#f0f0f0';
+export const AXIS_TEXT_COLOR = 'rgba(0, 0, 0, 0.45)';
+export const TEXT_COLOR = 'rgba(0, 0, 0, 0.88)';
+export const TODAY_COLOR = 'rgba(0, 0, 0, 0.65)';
+export const CHART_HEIGHT = 300;
+export const FORECAST_DASH = [6, 5];
+// Light tint of the antd primary color, faded out on the chart box when it switches drink
+export const CHART_FLASH_COLOR = '#e6f4ff';

@@ -16,6 +16,7 @@ export const NAV_PERMISSIONS: Record<string, Role[]> = {
   '/categories': [ROLES.OWNER, ROLES.MANAGER, ROLES.STAFF],
   '/tables': [ROLES.OWNER, ROLES.MANAGER, ROLES.STAFF],
   '/revenue': [ROLES.OWNER, ROLES.MANAGER],
+  '/forecasts': [ROLES.OWNER, ROLES.MANAGER],
   '/staff': [ROLES.OWNER, ROLES.MANAGER],
   '/shop': [ROLES.OWNER],
   '/invoices': [ROLES.OWNER, ROLES.MANAGER, ROLES.STAFF],

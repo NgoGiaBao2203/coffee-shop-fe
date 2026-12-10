@@ -7,6 +7,7 @@ import { DrinksPage } from '@/pages/drinks/DrinksPage';
 import { StaffsPage } from '@/pages/staffs/StaffsPage';
 import { CategoriesPage } from '@/pages/categories/CategoriesPage';
 import { RevenuesPage } from '@/pages/revenue/RevenuesPage';
+import { ForecastsPage } from '@/pages/forecasts/ForecastsPage';
 import { InvoicesPage } from '@/pages/invoices/InvoicesPage';
 import { ShopPage } from '@/pages/shop/ShopPage';
 import { TablesPage } from '@/pages/tables/TablesPage';
@@ -51,6 +52,10 @@ export const router = createHashRouter([
           {
             path: '/revenue',
             element: <RevenuesPage />,
+          },
+          {
+            path: '/forecasts',
+            element: <ForecastsPage />,
           },
           {
             path: '/invoices',
