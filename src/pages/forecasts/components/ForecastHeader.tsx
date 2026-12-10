@@ -1,5 +1,5 @@
-import { Alert, Button, Typography } from 'antd';
-import { SyncOutlined } from '@ant-design/icons';
+import { Alert, Button, Tooltip, Typography } from 'antd';
+import { CloudSyncOutlined, SyncOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import type { ForecastStatusResponse } from '../types';
 import { formatDateTime } from '../utils';
@@ -10,6 +10,11 @@ interface ForecastHeaderProps {
   // Shop the page shows (the whole-chain label for OWNER without a shop); null hides it
   readonly shopLabel: string | null;
   readonly onReload: () => void;
+  // Only OWNER may start a run (BE: Authority.OWNER); hidden for MANAGER
+  readonly isOwner: boolean;
+  readonly isRunning: boolean;
+  readonly runLoading: boolean;
+  readonly onRunForecast: () => void;
 }
 
 // Title, "updated at" line and the state of the latest AI run
@@ -18,6 +23,10 @@ export function ForecastHeader({
   statusLoading,
   shopLabel,
   onReload,
+  isOwner,
+  isRunning,
+  runLoading,
+  onRunForecast,
 }: ForecastHeaderProps) {
   const { t } = useTranslation();
   const runStatus = status?.latestRun?.status;
@@ -36,13 +45,29 @@ export function ForecastHeader({
             {shopLabel ? `${updatedText} · ${shopLabel}` : updatedText}
           </Typography.Text>
         </div>
-        <Button
-          icon={<SyncOutlined spin={statusLoading} />}
-          onClick={onReload}
-          className="w-full sm:w-auto"
-        >
-          {t('forecasts.reload')}
-        </Button>
+        <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+          <Button
+            icon={<SyncOutlined spin={statusLoading} />}
+            onClick={onReload}
+            className="w-full sm:w-auto"
+          >
+            {t('forecasts.reload')}
+          </Button>
+          {isOwner && (
+            <Tooltip title={isRunning ? t('forecasts.runInProgress') : undefined}>
+              <Button
+                type="primary"
+                icon={<CloudSyncOutlined />}
+                loading={runLoading}
+                disabled={isRunning}
+                onClick={onRunForecast}
+                className="w-full sm:w-auto"
+              >
+                {t('forecasts.runForecast')}
+              </Button>
+            </Tooltip>
+          )}
+        </div>
       </div>
 
       {/* The page keeps showing the last successful run while a new one runs or after it fails */}

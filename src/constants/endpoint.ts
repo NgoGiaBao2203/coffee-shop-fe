@@ -41,6 +41,7 @@ export const ENDPOINT = {
   GET_FORECAST_STATUS: '/forecasts/status',
   GET_FORECAST_TRENDS: '/forecasts/trends',
   GET_FORECAST_SERIES: '/forecasts/series',
+  CREATE_FORECAST_RUN: '/forecast-run/create',
 
   // Invoices
   GET_INVOICES: '/invoices',

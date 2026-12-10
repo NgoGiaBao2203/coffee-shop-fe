@@ -1,9 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useAppSelector } from '@/store/hooks';
 import { ROLES } from '@/permission/roles';
 import { useShopOptions } from '@/hooks/useShopOptions';
+import { useToast } from '@/components/toast/useToast';
+import { RESPONSE_CODE } from '@/constants/messages';
+import { getApiErrorCode } from '@/utils/apiError';
 import type { PaginationInfo } from '@/types/api';
 import {
+  createForecastRunApi,
   getForecastSeriesApi,
   getForecastStatusApi,
   getForecastTrendsApi,
@@ -15,6 +20,7 @@ import type {
   ForecastTrendItem,
   SearchForecastTrendsRequest,
 } from '../types';
+import { STATUS_POLL_MS } from '../constants';
 
 // Biggest drops first, so the drinks that need action are on top
 const DEFAULT_PARAMS: SearchForecastTrendsRequest = {
@@ -28,6 +34,8 @@ const DEFAULT_PARAMS: SearchForecastTrendsRequest = {
 };
 
 export function useForecasts() {
+  const { t } = useTranslation();
+  const toast = useToast();
   const roleName = useAppSelector((state) => state.auth.profile?.roleName);
   const isOwner = roleName === ROLES.OWNER;
   // Only OWNER picks a shop; the BE always uses a MANAGER's own shop
@@ -42,6 +50,11 @@ export function useForecasts() {
 
   const [status, setStatus] = useState<ForecastStatusResponse | null>(null);
   const [statusLoading, setStatusLoading] = useState(false);
+  // Bumped by the timer while a run is RUNNING to fetch only the status again
+  const [statusPollKey, setStatusPollKey] = useState(0);
+  // Status of the previous fetch, to reload everything once a run finishes
+  const wasRunningRef = useRef(false);
+  const [runLoading, setRunLoading] = useState(false);
 
   // No selected item = the chart shows every drink summed
   const [selectedItem, setSelectedItem] = useState<ForecastTrendItem | null>(null);
@@ -49,6 +62,9 @@ export function useForecasts() {
   // Run date of the series: actual months hold sales before this day
   const [seriesAsOf, setSeriesAsOf] = useState<string | null>(null);
   const [seriesLoading, setSeriesLoading] = useState(false);
+
+  // Bumped by the reset button to clear the text left in the search box
+  const [filterResetKey, setFilterResetKey] = useState(0);
 
   // Bumped by the reload button to fetch everything again
   const [reloadKey, setReloadKey] = useState(0);
@@ -60,7 +76,12 @@ export function useForecasts() {
       setStatusLoading(true);
       try {
         const response = await getForecastStatusApi();
-        if (isMounted) setStatus(response);
+        if (!isMounted) return;
+        setStatus(response);
+        const isRunning = response.latestRun?.status === 'RUNNING';
+        // The run just finished: fetch the new trends and series too
+        if (wasRunningRef.current && !isRunning) setReloadKey((prev) => prev + 1);
+        wasRunningRef.current = isRunning;
       } catch {
         // The api interceptor already shows the error notification
         if (isMounted) setStatus(null);
@@ -74,7 +95,16 @@ export function useForecasts() {
     return () => {
       isMounted = false;
     };
-  }, [reloadKey]);
+  }, [reloadKey, statusPollKey]);
+
+  const isRunning = status?.latestRun?.status === 'RUNNING';
+
+  // Ask again for the status until the run is over; a new status object restarts the timer
+  useEffect(() => {
+    if (!isRunning) return undefined;
+    const timer = setTimeout(() => setStatusPollKey((prev) => prev + 1), STATUS_POLL_MS);
+    return () => clearTimeout(timer);
+  }, [isRunning, status]);
 
   useEffect(() => {
     let isMounted = true;
@@ -171,9 +201,29 @@ export function useForecasts() {
   const handleResetFilter = () => {
     setSelectedItem(null);
     setParams(DEFAULT_PARAMS);
+    setFilterResetKey((prev) => prev + 1);
   };
 
+  // Something differs from the default view; otherwise the reset button has nothing to do
+  const canResetFilter =
+    !!params.search?.trim() || !!params.trend || !!params.shopId || selectedItem !== null;
+
   const handleReload = () => setReloadKey((prev) => prev + 1);
+
+  // OWNER asks the AI service to recompute now; the status then shows the run as RUNNING
+  const handleRunForecast = async () => {
+    setRunLoading(true);
+    try {
+      await createForecastRunApi();
+      toast.success(t('forecasts.runStarted'));
+      handleReload();
+    } catch (error) {
+      // The api interceptor already shows the error; a run in progress is shown by the status
+      if (getApiErrorCode(error) === RESPONSE_CODE.CONFLICT) handleReload();
+    } finally {
+      setRunLoading(false);
+    }
+  };
 
   return {
     isOwner,
@@ -190,6 +240,8 @@ export function useForecasts() {
     closeEmptyModal: () => setShowEmptyModal(false),
     status,
     statusLoading,
+    isRunning,
+    runLoading,
     selectedItem,
     points,
     seriesAsOf,
@@ -203,6 +255,9 @@ export function useForecasts() {
     handleSelectItem,
     handleClearItem,
     handleResetFilter,
+    canResetFilter,
+    filterResetKey,
     handleReload,
+    handleRunForecast,
   };
 }

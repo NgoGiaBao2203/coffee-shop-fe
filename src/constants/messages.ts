@@ -16,6 +16,7 @@ export const RESPONSE_CODE = {
 
   // Server errors
   INTERNAL_SERVER_ERROR: 'ER500',
+  SERVICE_UNAVAILABLE: 'ER503',
 
   // Validation errors
   FIELD_REQUIRED: 'EV001',

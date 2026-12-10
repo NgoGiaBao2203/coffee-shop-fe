@@ -133,6 +133,12 @@ export const BACKEND_MESSAGE_RULES: BackendMessageRule[] = [
   // Revenue
   { match: ['too many invoices to export'], key: 'revenues.exportTooMany' },
 
+  // Forecasts
+  { match: ['only the owner can refresh the forecast'], key: 'forecasts.runOwnerOnly' },
+  { match: ['forecast run is already in progress'], key: 'forecasts.runInProgress' },
+  { match: ['refreshed less than 30 minutes ago'], key: 'forecasts.runTooSoon' },
+  { match: ['forecast service is unavailable'], key: 'forecasts.serviceUnavailable' },
+
   // Shared
   { match: ['has already been deleted or modified'], key: 'apiMessages.staleData', reload: true },
   { match: ['not assigned to any shop'], key: 'apiMessages.notAssignedShop' },

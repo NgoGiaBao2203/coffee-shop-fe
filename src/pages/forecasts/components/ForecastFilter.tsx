@@ -1,4 +1,4 @@
-import { Button, Select } from 'antd';
+import { Button, Select, Tooltip } from 'antd';
 import { ReloadOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import { SearchInput } from '@/components/search/SearchInput';
@@ -20,6 +20,9 @@ interface ForecastFilterProps {
   readonly onShopFilter: (shopId: string) => void;
   readonly onTrendFilter: (trend?: ForecastTrend) => void;
   readonly onResetFilter: () => void;
+  readonly canResetFilter: boolean;
+  // Changes on reset so the search box is created again without the old text
+  readonly filterResetKey: number;
   readonly onSearch: (search: string) => void;
   readonly searchLoading: boolean;
 }
@@ -33,6 +36,8 @@ export function ForecastFilter({
   onShopFilter,
   onTrendFilter,
   onResetFilter,
+  canResetFilter,
+  filterResetKey,
   onSearch,
   searchLoading,
 }: ForecastFilterProps) {
@@ -42,6 +47,7 @@ export function ForecastFilter({
     <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 w-full">
       <div className="w-full md:flex-1 md:max-w-md min-w-[200px]">
         <SearchInput
+          key={filterResetKey}
           onSearch={onSearch}
           loading={searchLoading}
           placeholder={t('forecasts.searchPlaceholder')}
@@ -71,13 +77,16 @@ export function ForecastFilter({
           />
         )}
 
-        <Button
-          icon={<ReloadOutlined />}
-          onClick={onResetFilter}
-          className="w-full sm:w-auto mt-1 sm:mt-0"
-        >
-          {t('forecasts.filterReset')}
-        </Button>
+        <Tooltip title={canResetFilter ? undefined : t('forecasts.filterResetDisabled')}>
+          <Button
+            icon={<ReloadOutlined />}
+            onClick={onResetFilter}
+            disabled={!canResetFilter}
+            className="w-full sm:w-auto mt-1 sm:mt-0"
+          >
+            {t('forecasts.filterReset')}
+          </Button>
+        </Tooltip>
       </div>
     </div>
   );

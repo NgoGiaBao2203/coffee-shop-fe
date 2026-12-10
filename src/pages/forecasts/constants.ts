@@ -1,3 +1,6 @@
+// While a run is RUNNING the status is fetched again this often, so the page updates by itself
+export const STATUS_POLL_MS = 15_000;
+
 // Look of the forecast chart, its legend and the chart box
 // One series in one hue (checked with the dataviz palette validator against the white surface)
 export const SERIES_COLOR = '#1677ff';

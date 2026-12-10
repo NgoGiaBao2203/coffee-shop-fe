@@ -1,6 +1,7 @@
 import { api } from '@/api/api';
 import { ENDPOINT } from '@/constants/endpoint';
 import type {
+  CreateForecastRunResponse,
   ForecastSeriesResponse,
   ForecastStatusResponse,
   ForecastTrendsResponse,
@@ -32,5 +33,10 @@ export async function getForecastSeriesApi(
     shopId: params.shopId || undefined,
     itemKey: params.itemKey || undefined,
   });
+  return response.data;
+}
+
+export async function createForecastRunApi(): Promise<CreateForecastRunResponse> {
+  const response = await api.post<CreateForecastRunResponse>(ENDPOINT.CREATE_FORECAST_RUN);
   return response.data;
 }

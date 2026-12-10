@@ -4,6 +4,7 @@ import { ArrowDownOutlined, ArrowUpOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import { TableGrid, type AppColumnType } from '@/components/table/TableGrid';
 import { useNotifyModal } from '@/components/modal/NotifyModal';
+import { useConfirmModal } from '@/components/modal/ConfirmModal';
 import { useSearchValidation } from '@/hooks/useSearchValidation';
 import { useForecasts } from './hooks/useForecasts';
 import { useForecastChartFocus } from './hooks/useForecastChartFocus';
@@ -46,6 +47,8 @@ export function ForecastsPage() {
     closeEmptyModal,
     status,
     statusLoading,
+    isRunning,
+    runLoading,
     selectedItem,
     points,
     seriesAsOf,
@@ -59,8 +62,12 @@ export function ForecastsPage() {
     handleSelectItem,
     handleClearItem,
     handleResetFilter,
+    canResetFilter,
+    filterResetKey,
     handleReload,
+    handleRunForecast,
   } = useForecasts();
+  const { confirm } = useConfirmModal();
 
   useEffect(() => {
     if (showEmptyModal) {
@@ -71,6 +78,16 @@ export function ForecastsPage() {
 
   const selectedKey = selectedItem?.itemKey ?? null;
   const { pageRef, chartRef, revealChart } = useForecastChartFocus(selectedKey);
+
+  // The run covers every shop and takes a few minutes, so ask first
+  const handleRunClick = () =>
+    confirm({
+      title: t('forecasts.runConfirmTitle'),
+      content: t('forecasts.runConfirmDesc'),
+      okText: t('forecasts.runConfirmOk'),
+      cancelText: t('forecasts.runConfirmCancel'),
+      onConfirm: handleRunForecast,
+    });
 
   const handleRowClick = (record: ForecastTrendItem) => {
     handleSelectItem(record);
@@ -132,6 +149,10 @@ export function ForecastsPage() {
         statusLoading={statusLoading}
         shopLabel={shopLabel}
         onReload={handleReload}
+        isOwner={isOwner}
+        isRunning={isRunning}
+        runLoading={runLoading}
+        onRunForecast={handleRunClick}
       />
 
       <ForecastFilter
@@ -143,6 +164,8 @@ export function ForecastsPage() {
         onShopFilter={handleShopFilter}
         onTrendFilter={handleTrendFilter}
         onResetFilter={handleResetFilter}
+        canResetFilter={canResetFilter}
+        filterResetKey={filterResetKey}
         onSearch={(keyword) => validateSearch(keyword) && handleSearch(keyword)}
         searchLoading={searchLoading}
       />

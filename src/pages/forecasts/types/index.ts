@@ -20,6 +20,14 @@ export interface ForecastRunItem {
   finishedAt: string | null;
 }
 
+// Run started by OWNER; the AI service trains in the background, status follows the run
+export interface CreateForecastRunResponse extends ApiResponse {
+  forecastRunId: string;
+  status: ForecastRunStatus;
+  asOf: string;
+  horizonMonths: number;
+}
+
 export interface ForecastStatusResponse extends ApiResponse {
   // finishedAt of the last successful run, the one the page shows; null = no forecast yet
   lastUpdatedAt: string | null;
