@@ -1,60 +1,62 @@
 import { Table, Tag, type TableColumnType } from 'antd';
 import { useTranslation } from 'react-i18next';
-import type { ForecastPointItem } from '../types';
+import type { ForecastMonthlyRevenueItem } from '../types';
 import { formatMonth, formatRevenue } from '../utils';
 import { ForecastChangeText } from './ForecastChangeText';
 
 const PAGE_SIZE = 15;
 
-interface PointRow extends ForecastPointItem {
+interface MonthlyRevenueRow extends ForecastMonthlyRevenueItem {
   // Change against the previous full month, null when it cannot be compared
   changePct: number | null;
 }
 
-interface ForecastPointTableProps {
-  // Points sorted by month
-  readonly points: ForecastPointItem[];
+interface ForecastMonthlyRevenueTableProps {
+  // Monthly revenues sorted by month
+  readonly monthlyRevenues: ForecastMonthlyRevenueItem[];
 }
 
 // Change against the last earlier full month; a month still running is not compared
-function withChange(points: ForecastPointItem[]): PointRow[] {
-  return points.map((point, index) => {
-    const previous = points
+function withChange(monthlyRevenues: ForecastMonthlyRevenueItem[]): MonthlyRevenueRow[] {
+  return monthlyRevenues.map((monthlyRevenue, index) => {
+    const previous = monthlyRevenues
       .slice(0, index)
       .filter((p) => !p.isPartial)
       .at(-1);
     const changePct =
-      !point.isPartial && previous && previous.revenue > 0
-        ? Math.round(((point.revenue - previous.revenue) / previous.revenue) * 1000) / 10
+      !monthlyRevenue.isPartial && previous && previous.revenue > 0
+        ? Math.round(((monthlyRevenue.revenue - previous.revenue) / previous.revenue) * 1000) / 10
         : null;
-    return { ...point, changePct };
+    return { ...monthlyRevenue, changePct };
   });
 }
 
-// Monthly points as a table: month, kind, amount and the change month over month.
+// Monthly revenues as a table: month, value type, amount and the change month over month.
 // Plain antd Table, not TableGrid: TableGrid keeps a screen-tall body and its own pagination bar,
 // which suits a page list but not a short table inside the chart box.
-export function ForecastPointTable({ points }: ForecastPointTableProps) {
+export function ForecastMonthlyRevenueTable({ monthlyRevenues }: ForecastMonthlyRevenueTableProps) {
   const { t } = useTranslation();
-  const rows = withChange(points);
+  const rows = withChange(monthlyRevenues);
 
-  const columns: TableColumnType<PointRow>[] = [
+  const columns: TableColumnType<MonthlyRevenueRow>[] = [
     {
-      key: 'month',
-      dataIndex: 'month',
+      key: 'monthStart',
+      dataIndex: 'monthStart',
       title: t('forecasts.month'),
       // Just enough for the text columns, so each amount sits close to its month
       width: 110,
       render: (val: string) => <span className="font-medium">{formatMonth(val)}</span>,
     },
     {
-      key: 'kind',
-      title: t('forecasts.kind'),
+      key: 'valueType',
+      title: t('forecasts.valueType'),
       width: 190,
       render: (_, record) => (
         <div className="flex items-center gap-1">
-          <Tag color={record.kind === 'ACTUAL' ? 'blue' : 'default'} className="m-0">
-            {record.kind === 'ACTUAL' ? t('forecasts.kindActual') : t('forecasts.kindForecast')}
+          <Tag color={record.valueType === 'ACTUAL' ? 'blue' : 'default'} className="m-0">
+            {record.valueType === 'ACTUAL'
+              ? t('forecasts.valueTypeActual')
+              : t('forecasts.valueTypeForecast')}
           </Tag>
           {record.isPartial && (
             <span className="text-xs text-gray-500">{t('forecasts.partialShort')}</span>
@@ -79,8 +81,8 @@ export function ForecastPointTable({ points }: ForecastPointTableProps) {
   ];
 
   return (
-    <Table<PointRow>
-      rowKey={(record) => `${record.month}-${record.kind}`}
+    <Table<MonthlyRevenueRow>
+      rowKey={(record) => `${record.monthStart}-${record.valueType}`}
       columns={columns}
       dataSource={rows}
       pagination={

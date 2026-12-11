@@ -3,7 +3,7 @@ import type { ApiResponse, PaginationInfo, SortDirection } from '@/types/api';
 // Codes written by coffee-shop-ai and returned unchanged by the BE
 export type ForecastTrend = 'UP' | 'DOWN' | 'STABLE' | 'INSUFFICIENT_DATA';
 export type ForecastRunStatus = 'RUNNING' | 'SUCCESS' | 'FAILED';
-export type ForecastPointKind = 'ACTUAL' | 'FORECAST';
+export type ForecastValueType = 'ACTUAL' | 'FORECAST';
 // Months shown in the chart and its table: all, the last N actual months (+ forecast), or one year
 export type ForecastRange = 'all' | `last-${number}` | `year-${string}`;
 export type ForecastTrendSortBy = 'drinkName' | 'trend' | 'changePct' | 'backtestWape';
@@ -14,7 +14,7 @@ export interface ForecastRunItem {
   // yyyy-MM-dd: sales before this day were used
   asOf: string;
   horizonMonths: number;
-  seriesCount: number;
+  trendCount: number;
   errorMessage: string | null;
   startedAt: string;
   finishedAt: string | null;
@@ -39,7 +39,7 @@ export interface ForecastTrendItem {
   shopId: string | null;
   shopName: string | null;
   drinkId: string | null;
-  itemKey: string;
+  drinkKey: string;
   drinkName: string;
   trend: ForecastTrend;
   changePct: number | null;
@@ -65,26 +65,26 @@ export interface ForecastTrendsResponse extends ApiResponse {
   pagination: PaginationInfo;
 }
 
-export interface SearchForecastSeriesRequest {
+export interface SearchForecastMonthlyRevenuesRequest {
   shopId?: string;
-  // No item key = every drink summed per month
-  itemKey?: string;
+  // No drink key = every drink summed per month
+  drinkKey?: string;
 }
 
-export interface ForecastPointItem {
+export interface ForecastMonthlyRevenueItem {
   // yyyy-MM-dd, first day of the month
-  month: string;
-  kind: ForecastPointKind;
+  monthStart: string;
+  valueType: ForecastValueType;
   revenue: number;
   // The month is not over (or is the first month with sales), so its actual revenue is incomplete
   isPartial: boolean;
 }
 
-export interface ForecastSeriesResponse extends ApiResponse {
+export interface ForecastMonthlyRevenuesResponse extends ApiResponse {
   forecastRunId: string | null;
   asOf: string | null;
   lastUpdatedAt: string | null;
   shopId: string | null;
-  itemKey: string | null;
-  items: ForecastPointItem[];
+  drinkKey: string | null;
+  items: ForecastMonthlyRevenueItem[];
 }

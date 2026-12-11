@@ -2,10 +2,10 @@ import { api } from '@/api/api';
 import { ENDPOINT } from '@/constants/endpoint';
 import type {
   CreateForecastRunResponse,
-  ForecastSeriesResponse,
+  ForecastMonthlyRevenuesResponse,
   ForecastStatusResponse,
   ForecastTrendsResponse,
-  SearchForecastSeriesRequest,
+  SearchForecastMonthlyRevenuesRequest,
   SearchForecastTrendsRequest,
 } from '../types';
 
@@ -26,13 +26,16 @@ export async function getForecastTrendsApi(
   return response.data;
 }
 
-export async function getForecastSeriesApi(
-  params: SearchForecastSeriesRequest,
-): Promise<ForecastSeriesResponse> {
-  const response = await api.post<ForecastSeriesResponse>(ENDPOINT.GET_FORECAST_SERIES, {
-    shopId: params.shopId || undefined,
-    itemKey: params.itemKey || undefined,
-  });
+export async function getForecastMonthlyRevenuesApi(
+  params: SearchForecastMonthlyRevenuesRequest,
+): Promise<ForecastMonthlyRevenuesResponse> {
+  const response = await api.post<ForecastMonthlyRevenuesResponse>(
+    ENDPOINT.GET_FORECAST_MONTHLY_REVENUES,
+    {
+      shopId: params.shopId || undefined,
+      drinkKey: params.drinkKey || undefined,
+    },
+  );
   return response.data;
 }
 

@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { ForecastPointItem } from '../types';
+import type { ForecastMonthlyRevenueItem } from '../types';
 import { dayBefore, formatDay, formatMonth, formatRevenue, todayInVietnam } from '../utils';
 import { ForecastChangeText } from './ForecastChangeText';
 
 interface ForecastSummaryProps {
-  // Points sorted by month
-  readonly points: ForecastPointItem[];
+  // Monthly revenues sorted by month
+  readonly monthlyRevenues: ForecastMonthlyRevenueItem[];
   // Run date (yyyy-MM-dd): actual revenue covers sales before this day
   readonly asOf: string | null;
 }
@@ -27,16 +27,16 @@ interface Tile {
 }
 
 // Headline numbers above the chart: the last full month, this month so far and what comes next
-export function ForecastSummary({ points, asOf }: ForecastSummaryProps) {
+export function ForecastSummary({ monthlyRevenues, asOf }: ForecastSummaryProps) {
   const { t } = useTranslation();
   // "This month" is the month of the run, not of today: the numbers were frozen when the run started
   const runDay = asOf ?? todayInVietnam();
   const runMonth = `${runDay.slice(0, 7)}-01`;
 
-  const actual = points.filter((p) => p.kind === 'ACTUAL');
-  const forecast = points.filter((p) => p.kind === 'FORECAST');
+  const actual = monthlyRevenues.filter((p) => p.valueType === 'ACTUAL');
+  const forecast = monthlyRevenues.filter((p) => p.valueType === 'FORECAST');
   const lastFull = actual.filter((p) => !p.isPartial).at(-1);
-  const current = actual.find((p) => p.month === runMonth);
+  const current = actual.find((p) => p.monthStart === runMonth);
   const next = forecast.at(0);
   const forecastTotal = forecast.reduce((sum, p) => sum + p.revenue, 0);
 
@@ -44,14 +44,14 @@ export function ForecastSummary({ points, asOf }: ForecastSummaryProps) {
   if (lastFull) {
     tiles.push({
       key: 'lastFull',
-      label: t('forecasts.summaryLastFull', { month: formatMonth(lastFull.month) }),
+      label: t('forecasts.summaryLastFull', { month: formatMonth(lastFull.monthStart) }),
       value: formatRevenue(lastFull.revenue),
     });
   }
   if (current) {
     tiles.push({
       key: 'current',
-      label: t('forecasts.summaryCurrent', { month: formatMonth(current.month) }),
+      label: t('forecasts.summaryCurrent', { month: formatMonth(current.monthStart) }),
       value: formatRevenue(current.revenue),
       note: t('forecasts.summaryUntil', { date: formatDay(dayBefore(runDay)) }),
     });
@@ -63,13 +63,13 @@ export function ForecastSummary({ points, asOf }: ForecastSummaryProps) {
         : null;
     tiles.push({
       key: 'next',
-      label: t('forecasts.summaryNext', { month: formatMonth(next.month) }),
+      label: t('forecasts.summaryNext', { month: formatMonth(next.monthStart) }),
       value: formatRevenue(next.revenue),
       note:
         pct !== null && lastFull ? (
           <ForecastChangeText
             value={Math.round(pct * 10) / 10}
-            suffix={t('forecasts.summaryVs', { month: formatMonth(lastFull.month) })}
+            suffix={t('forecasts.summaryVs', { month: formatMonth(lastFull.monthStart) })}
           />
         ) : undefined,
     });
@@ -79,7 +79,7 @@ export function ForecastSummary({ points, asOf }: ForecastSummaryProps) {
       key: 'total',
       label: t('forecasts.summaryTotal', { count: forecast.length }),
       value: formatRevenue(forecastTotal),
-      note: `${formatMonth(forecast[0].month)} – ${formatMonth(forecast[forecast.length - 1].month)}`,
+      note: `${formatMonth(forecast[0].monthStart)} – ${formatMonth(forecast[forecast.length - 1].monthStart)}`,
     });
   }
 

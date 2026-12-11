@@ -50,9 +50,9 @@ export function ForecastsPage() {
     isRunning,
     runLoading,
     selectedItem,
-    points,
-    seriesAsOf,
-    seriesLoading,
+    monthlyRevenues,
+    monthlyRevenuesAsOf,
+    monthlyRevenuesLoading,
     shopOptions,
     optionsLoading,
     handleSearch,
@@ -76,7 +76,7 @@ export function ForecastsPage() {
     }
   }, [showEmptyModal, closeEmptyModal, showError, t]);
 
-  const selectedKey = selectedItem?.itemKey ?? null;
+  const selectedKey = selectedItem?.drinkKey ?? null;
   const { pageRef, chartRef, revealChart } = useForecastChartFocus(selectedKey);
 
   // The run covers every shop and takes a few minutes, so ask first
@@ -105,7 +105,7 @@ export function ForecastsPage() {
       title: t('forecasts.drinkName'),
       width: 180,
       render: (val: string, record) => (
-        <span className={record.itemKey === selectedKey ? 'font-semibold' : undefined}>{val}</span>
+        <span className={record.drinkKey === selectedKey ? 'font-semibold' : undefined}>{val}</span>
       ),
     },
     {
@@ -194,7 +194,11 @@ export function ForecastsPage() {
             <Tag className="m-0">{t('forecasts.allDrinks')}</Tag>
           )}
         </div>
-        <ForecastChart points={points} asOf={seriesAsOf} loading={seriesLoading} />
+        <ForecastChart
+          monthlyRevenues={monthlyRevenues}
+          asOf={monthlyRevenuesAsOf}
+          loading={monthlyRevenuesLoading}
+        />
       </div>
 
       <Typography.Text type="secondary" className="text-xs">
@@ -202,7 +206,7 @@ export function ForecastsPage() {
       </Typography.Text>
 
       <TableGrid<ForecastTrendItem>
-        rowKey="itemKey"
+        rowKey="drinkKey"
         columns={columns}
         dataSource={items}
         loading={loading}
@@ -213,7 +217,7 @@ export function ForecastsPage() {
         onPageChange={handlePageChange}
         onRowClick={handleRowClick}
         // antd's own selected-row look, so the drink on the chart stays marked in the table
-        rowClassName={(record) => (record.itemKey === selectedKey ? 'ant-table-row-selected' : '')}
+        rowClassName={(record) => (record.drinkKey === selectedKey ? 'ant-table-row-selected' : '')}
         // Read-only list under a chart: denser rows show more drinks without scrolling
         size="middle"
       />

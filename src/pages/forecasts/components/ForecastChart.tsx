@@ -1,9 +1,9 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { Empty, Segmented, Select, Spin } from 'antd';
 import { useTranslation } from 'react-i18next';
-import type { ForecastPointItem, ForecastRange } from '../types';
-import { buildRangeOptions, filterByRange, sortPoints } from '../utils';
-import { ForecastPointTable } from './ForecastPointTable';
+import type { ForecastMonthlyRevenueItem, ForecastRange } from '../types';
+import { buildRangeOptions, filterByRange, sortMonthlyRevenues } from '../utils';
+import { ForecastMonthlyRevenueTable } from './ForecastMonthlyRevenueTable';
 import { ForecastSummary } from './ForecastSummary';
 import { CHART_HEIGHT, FORECAST_DASH, SERIES_COLOR, SURFACE_COLOR } from '../constants';
 
@@ -18,20 +18,20 @@ const DEFAULT_RANGE: ForecastRange = 'last-12';
 type ViewMode = 'chart' | 'table';
 
 interface ForecastChartProps {
-  readonly points: ForecastPointItem[];
-  // Run date (yyyy-MM-dd) of the series, null when there is no forecast yet
+  readonly monthlyRevenues: ForecastMonthlyRevenueItem[];
+  // Run date (yyyy-MM-dd) of the monthly revenues, null when there is no forecast yet
   readonly asOf: string | null;
   readonly loading: boolean;
 }
 
-export function ForecastChart({ points, asOf, loading }: ForecastChartProps) {
+export function ForecastChart({ monthlyRevenues, asOf, loading }: ForecastChartProps) {
   const { t } = useTranslation();
   const [view, setView] = useState<ViewMode>('chart');
   const [range, setRange] = useState<ForecastRange>(DEFAULT_RANGE);
 
-  const sorted = useMemo(() => sortPoints(points), [points]);
+  const sorted = useMemo(() => sortMonthlyRevenues(monthlyRevenues), [monthlyRevenues]);
   const rangeOptions = useMemo(() => buildRangeOptions(sorted), [sorted]);
-  // A short series (e.g. a new drink) has no 12-month window: fall back to all months
+  // A short history (e.g. a new drink) has no 12-month window: fall back to all months
   const activeRange = rangeOptions.includes(range) ? range : 'all';
   const visible = useMemo(() => filterByRange(sorted, activeRange), [sorted, activeRange]);
   const hasPartial = visible.some((p) => p.isPartial);
@@ -54,18 +54,18 @@ export function ForecastChart({ points, asOf, loading }: ForecastChartProps) {
       return <Empty description={t('forecasts.chartEmpty')} className="py-8" />;
     }
     if (view === 'table') {
-      return <ForecastPointTable points={visible} />;
+      return <ForecastMonthlyRevenueTable monthlyRevenues={visible} />;
     }
     return (
       <Suspense fallback={<div style={{ height: CHART_HEIGHT }} />}>
-        <ForecastLinePlot points={visible} asOf={asOf} />
+        <ForecastLinePlot monthlyRevenues={visible} asOf={asOf} />
       </Suspense>
     );
   };
 
   return (
     <div className="flex flex-col gap-3 w-full">
-      {sorted.length > 0 && <ForecastSummary points={sorted} asOf={asOf} />}
+      {sorted.length > 0 && <ForecastSummary monthlyRevenues={sorted} asOf={asOf} />}
       <div className="flex flex-wrap items-center justify-between gap-2">
         {/* Line keys mirror the marks: solid = actual, dashed = forecast */}
         <div className="flex flex-wrap items-center gap-4 text-xs text-gray-600">
@@ -73,7 +73,7 @@ export function ForecastChart({ points, asOf, loading }: ForecastChartProps) {
             <svg width={20} height={4} aria-hidden="true">
               <line x1={0} x2={20} y1={2} y2={2} stroke={SERIES_COLOR} strokeWidth={2} />
             </svg>
-            {t('forecasts.kindActual')}
+            {t('forecasts.valueTypeActual')}
           </span>
           <span className={LEGEND_ITEM_CLASS}>
             <svg width={20} height={4} aria-hidden="true">
@@ -87,7 +87,7 @@ export function ForecastChart({ points, asOf, loading }: ForecastChartProps) {
                 strokeDasharray={FORECAST_DASH.join(' ')}
               />
             </svg>
-            {t('forecasts.kindForecast')}
+            {t('forecasts.valueTypeForecast')}
           </span>
           {hasPartial && (
             <span className={LEGEND_ITEM_CLASS}>

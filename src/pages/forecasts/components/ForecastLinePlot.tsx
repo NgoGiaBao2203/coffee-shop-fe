@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Line, type LineConfig } from '@ant-design/charts';
 import { useTranslation } from 'react-i18next';
-import type { ForecastPointItem, ForecastPointKind } from '../types';
+import type { ForecastMonthlyRevenueItem, ForecastValueType } from '../types';
 import { formatCompact, formatDay, formatMonth, formatRevenue, todayInVietnam } from '../utils';
 import {
   AXIS_TEXT_COLOR,
@@ -15,12 +15,12 @@ import {
 } from '../constants';
 
 // One line split in two segments: solid for actual months, dashed for forecast months
-interface LineRow extends ForecastPointItem {
-  segment: ForecastPointKind;
+interface LineRow extends ForecastMonthlyRevenueItem {
+  segment: ForecastValueType;
 }
 
 interface ForecastLinePlotProps {
-  readonly points: ForecastPointItem[];
+  readonly monthlyRevenues: ForecastMonthlyRevenueItem[];
   readonly asOf: string | null;
 }
 
@@ -40,12 +40,12 @@ const titleText = (title: unknown) =>
     ? String((title as { value?: unknown }).value)
     : String(title);
 
-export function ForecastLinePlot({ points, asOf }: ForecastLinePlotProps) {
+export function ForecastLinePlot({ monthlyRevenues, asOf }: ForecastLinePlotProps) {
   const { t } = useTranslation();
 
   const config = useMemo<LineConfig>(() => {
-    const kindLabel = (kind: ForecastPointKind) =>
-      kind === 'ACTUAL' ? t('forecasts.kindActual') : t('forecasts.kindForecast');
+    const valueTypeLabel = (valueType: ForecastValueType) =>
+      valueType === 'ACTUAL' ? t('forecasts.valueTypeActual') : t('forecasts.valueTypeForecast');
 
     // "Today" splits the chart: actual revenue on the left, forecast on the right
     const today = todayInVietnam();
@@ -55,11 +55,11 @@ export function ForecastLinePlot({ points, asOf }: ForecastLinePlotProps) {
 
     // The run month is not over, so it stays off the line (its low total reads like a revenue
     // crash); it is still shown as a hollow marker
-    const actual: LineRow[] = points
-      .filter((p) => p.kind === 'ACTUAL' && !(p.isPartial && p.month === runMonth))
+    const actual: LineRow[] = monthlyRevenues
+      .filter((p) => p.valueType === 'ACTUAL' && !(p.isPartial && p.monthStart === runMonth))
       .map((p) => ({ ...p, segment: 'ACTUAL' }));
-    const forecast: LineRow[] = points
-      .filter((p) => p.kind === 'FORECAST')
+    const forecast: LineRow[] = monthlyRevenues
+      .filter((p) => p.valueType === 'FORECAST')
       .map((p) => ({ ...p, segment: 'FORECAST' }));
     // The dashed forecast starts at the last full actual month so the line stays continuous
     const lastActual = actual.at(-1);
@@ -68,24 +68,24 @@ export function ForecastLinePlot({ points, asOf }: ForecastLinePlotProps) {
       : forecast;
 
     // One point per month for the tooltip; an actual month wins over a forecast of the same month
-    const byMonth = new Map<string, ForecastPointItem>();
-    points.forEach((p) => {
-      if (!byMonth.has(p.month)) byMonth.set(p.month, p);
+    const byMonth = new Map<string, ForecastMonthlyRevenueItem>();
+    monthlyRevenues.forEach((p) => {
+      if (!byMonth.has(p.monthStart)) byMonth.set(p.monthStart, p);
     });
 
     const hasToday = byMonth.has(todayMonth);
-    const lastMonth = points.at(-1)?.month;
+    const lastMonth = monthlyRevenues.at(-1)?.monthStart;
     // Months in time order; without it G2 orders the axis by whichever mark lists a month first
     const months = [...byMonth.keys()];
     const markedPoints =
       months.length > MAX_MARKED_POINTS
-        ? points.filter((p) => p.month === runMonth || p.month === lastMonth)
-        : points;
+        ? monthlyRevenues.filter((p) => p.monthStart === runMonth || p.monthStart === lastMonth)
+        : monthlyRevenues;
 
     const renderTooltip = (_event: unknown, { title }: { title: unknown }) => {
       const point = byMonth.get(titleText(title));
       if (!point) return '';
-      const dash = point.kind === 'FORECAST' ? 'dashed' : 'solid';
+      const dash = point.valueType === 'FORECAST' ? 'dashed' : 'solid';
       const partial = point.isPartial
         ? `<div style="color:${AXIS_TEXT_COLOR}">${t('forecasts.partialNote')}</div>`
         : '';
@@ -93,7 +93,7 @@ export function ForecastLinePlot({ points, asOf }: ForecastLinePlotProps) {
         <div style="font-size:14px;font-weight:600;color:${TEXT_COLOR}">${formatRevenue(point.revenue)}</div>
         <div style="display:flex;align-items:center;gap:8px;color:${AXIS_TEXT_COLOR}">
           <span style="width:16px;border-top:2px ${dash} ${SERIES_COLOR}"></span>
-          ${kindLabel(point.kind)} · ${formatMonth(point.month)}
+          ${valueTypeLabel(point.valueType)} · ${formatMonth(point.monthStart)}
         </div>${partial}</div>`;
     };
 
@@ -110,13 +110,13 @@ export function ForecastLinePlot({ points, asOf }: ForecastLinePlotProps) {
             },
             {
               type: 'lineX',
-              data: [{ month: todayMonth }],
-              encode: { x: 'month' },
+              data: [{ monthStart: todayMonth }],
+              encode: { x: 'monthStart' },
               style: { stroke: TODAY_COLOR, lineWidth: 1 },
               tooltip: false,
               labels: [
                 {
-                  text: () => `← ${t('forecasts.kindActual')}`,
+                  text: () => `← ${t('forecasts.valueTypeActual')}`,
                   position: 'top',
                   textAlign: 'end',
                   dx: -6,
@@ -124,7 +124,7 @@ export function ForecastLinePlot({ points, asOf }: ForecastLinePlotProps) {
                   ...LABEL_STYLE,
                 },
                 {
-                  text: () => `${t('forecasts.kindForecast')} →`,
+                  text: () => `${t('forecasts.valueTypeForecast')} →`,
                   position: 'top',
                   textAlign: 'start',
                   dx: 6,
@@ -185,7 +185,7 @@ export function ForecastLinePlot({ points, asOf }: ForecastLinePlotProps) {
           // Soft fill under the actual months so they stand apart from the forecast
           type: 'area',
           data: actual,
-          encode: { x: 'month', y: 'revenue' },
+          encode: { x: 'monthStart', y: 'revenue' },
           style: { fill: AREA_FILL },
           tooltip: false,
         },
@@ -193,30 +193,32 @@ export function ForecastLinePlot({ points, asOf }: ForecastLinePlotProps) {
         {
           type: 'line',
           data: lineRows,
-          encode: { x: 'month', y: 'revenue', color: 'segment' },
+          encode: { x: 'monthStart', y: 'revenue', color: 'segment' },
           style: {
             lineWidth: 2,
             lineDash: (data: LineRow | LineRow[]) =>
               segmentOf(data) === 'FORECAST' ? FORECAST_DASH : [0, 0],
           },
-          tooltip: { title: 'month', items: [{ channel: 'y' }] },
+          tooltip: { title: 'monthStart', items: [{ channel: 'y' }] },
         },
         {
           // Markers with a surface ring; an incomplete month is hollow
           type: 'point',
           data: markedPoints,
-          encode: { x: 'month', y: 'revenue', shape: 'point', size: 4 },
+          encode: { x: 'monthStart', y: 'revenue', shape: 'point', size: 4 },
           style: {
-            fill: (d: ForecastPointItem) => (d.isPartial ? SURFACE_COLOR : SERIES_COLOR),
-            stroke: (d: ForecastPointItem) => (d.isPartial ? SERIES_COLOR : SURFACE_COLOR),
+            fill: (d: ForecastMonthlyRevenueItem) => (d.isPartial ? SURFACE_COLOR : SERIES_COLOR),
+            stroke: (d: ForecastMonthlyRevenueItem) => (d.isPartial ? SERIES_COLOR : SURFACE_COLOR),
             lineWidth: 2,
           },
           tooltip: false,
           // One direct label: the last month, where the forecast ends
           labels: [
             {
-              text: (d: ForecastPointItem) =>
-                d.month === lastMonth && d.kind === 'FORECAST' ? formatCompact(d.revenue) : '',
+              text: (d: ForecastMonthlyRevenueItem) =>
+                d.monthStart === lastMonth && d.valueType === 'FORECAST'
+                  ? formatCompact(d.revenue)
+                  : '',
               textAlign: 'end',
               dy: -12,
               fontSize: 12,
@@ -227,10 +229,10 @@ export function ForecastLinePlot({ points, asOf }: ForecastLinePlotProps) {
         },
       ],
     } as LineConfig;
-  }, [points, asOf, t]);
+  }, [monthlyRevenues, asOf, t]);
 
   return (
-    <div role="img" aria-label={t('forecasts.chartAria', { count: points.length })}>
+    <div role="img" aria-label={t('forecasts.chartAria', { count: monthlyRevenues.length })}>
       <Line {...config} />
     </div>
   );

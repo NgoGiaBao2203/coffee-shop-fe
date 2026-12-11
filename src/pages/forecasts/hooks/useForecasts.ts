@@ -9,12 +9,12 @@ import { getApiErrorCode } from '@/utils/apiError';
 import type { PaginationInfo } from '@/types/api';
 import {
   createForecastRunApi,
-  getForecastSeriesApi,
+  getForecastMonthlyRevenuesApi,
   getForecastStatusApi,
   getForecastTrendsApi,
 } from '../api/forecastsApi';
 import type {
-  ForecastPointItem,
+  ForecastMonthlyRevenueItem,
   ForecastStatusResponse,
   ForecastTrend,
   ForecastTrendItem,
@@ -58,10 +58,10 @@ export function useForecasts() {
 
   // No selected item = the chart shows every drink summed
   const [selectedItem, setSelectedItem] = useState<ForecastTrendItem | null>(null);
-  const [points, setPoints] = useState<ForecastPointItem[]>([]);
-  // Run date of the series: actual months hold sales before this day
-  const [seriesAsOf, setSeriesAsOf] = useState<string | null>(null);
-  const [seriesLoading, setSeriesLoading] = useState(false);
+  const [monthlyRevenues, setMonthlyRevenues] = useState<ForecastMonthlyRevenueItem[]>([]);
+  // Run date of the monthly revenues: actual months hold sales before this day
+  const [monthlyRevenuesAsOf, setMonthlyRevenuesAsOf] = useState<string | null>(null);
+  const [monthlyRevenuesLoading, setMonthlyRevenuesLoading] = useState(false);
 
   // Bumped by the reset button to clear the text left in the search box
   const [filterResetKey, setFilterResetKey] = useState(0);
@@ -79,7 +79,7 @@ export function useForecasts() {
         if (!isMounted) return;
         setStatus(response);
         const isRunning = response.latestRun?.status === 'RUNNING';
-        // The run just finished: fetch the new trends and series too
+        // The run just finished: fetch the new trends and monthly revenues too
         if (wasRunningRef.current && !isRunning) setReloadKey((prev) => prev + 1);
         wasRunningRef.current = isRunning;
       } catch {
@@ -141,36 +141,36 @@ export function useForecasts() {
   }, [params, reloadKey]);
 
   const shopId = params.shopId;
-  const itemKey = selectedItem?.itemKey;
+  const drinkKey = selectedItem?.drinkKey;
 
   useEffect(() => {
     let isMounted = true;
 
-    const fetchSeries = async () => {
-      setSeriesLoading(true);
+    const fetchMonthlyRevenues = async () => {
+      setMonthlyRevenuesLoading(true);
       try {
-        const response = await getForecastSeriesApi({ shopId, itemKey });
+        const response = await getForecastMonthlyRevenuesApi({ shopId, drinkKey });
         if (isMounted) {
-          setPoints(response.items ?? []);
-          setSeriesAsOf(response.asOf ?? null);
+          setMonthlyRevenues(response.items ?? []);
+          setMonthlyRevenuesAsOf(response.asOf ?? null);
         }
       } catch {
         // The api interceptor already shows the error notification
         if (isMounted) {
-          setPoints([]);
-          setSeriesAsOf(null);
+          setMonthlyRevenues([]);
+          setMonthlyRevenuesAsOf(null);
         }
       } finally {
-        if (isMounted) setSeriesLoading(false);
+        if (isMounted) setMonthlyRevenuesLoading(false);
       }
     };
 
-    void fetchSeries();
+    void fetchMonthlyRevenues();
 
     return () => {
       isMounted = false;
     };
-  }, [shopId, itemKey, reloadKey]);
+  }, [shopId, drinkKey, reloadKey]);
 
   const handleSearch = (search: string) => {
     setSearchLoading(true);
@@ -193,7 +193,7 @@ export function useForecasts() {
 
   // Clicking the selected drink again goes back to the total
   const handleSelectItem = (record: ForecastTrendItem) => {
-    setSelectedItem((prev) => (prev?.itemKey === record.itemKey ? null : record));
+    setSelectedItem((prev) => (prev?.drinkKey === record.drinkKey ? null : record));
   };
 
   const handleClearItem = () => setSelectedItem(null);
@@ -243,9 +243,9 @@ export function useForecasts() {
     isRunning,
     runLoading,
     selectedItem,
-    points,
-    seriesAsOf,
-    seriesLoading,
+    monthlyRevenues,
+    monthlyRevenuesAsOf,
+    monthlyRevenuesLoading,
     shopOptions,
     optionsLoading,
     handleSearch,

@@ -40,7 +40,7 @@ export const ENDPOINT = {
   // Forecasts
   GET_FORECAST_STATUS: '/forecasts/status',
   GET_FORECAST_TRENDS: '/forecasts/trends',
-  GET_FORECAST_SERIES: '/forecasts/series',
+  GET_FORECAST_MONTHLY_REVENUES: '/forecasts/monthly-revenues',
   CREATE_FORECAST_RUN: '/forecast-run/create',
 
   // Invoices

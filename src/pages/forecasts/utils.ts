@@ -1,5 +1,5 @@
 import { formatPrice } from '@/utils/formatPrice';
-import type { ForecastPointItem, ForecastRange } from './types';
+import type { ForecastMonthlyRevenueItem, ForecastRange } from './types';
 
 // "2026-11-01" -> "11/2026" (parsed by hand so the time zone can not shift the month)
 export function formatMonth(month: string): string {
@@ -31,9 +31,13 @@ export function formatDateTime(value: string | null | undefined): string {
     : '—';
 }
 
-// The BE sorts by month then kind; keep that order even if the response is shuffled
-export function sortPoints(points: ForecastPointItem[]): ForecastPointItem[] {
-  return [...points].sort((a, b) => a.month.localeCompare(b.month) || a.kind.localeCompare(b.kind));
+// The BE sorts by month then value type; keep that order even if the response is shuffled
+export function sortMonthlyRevenues(
+  monthlyRevenues: ForecastMonthlyRevenueItem[],
+): ForecastMonthlyRevenueItem[] {
+  return [...monthlyRevenues].sort(
+    (a, b) => a.monthStart.localeCompare(b.monthStart) || a.valueType.localeCompare(b.valueType),
+  );
 }
 
 // -18.4 -> "-18,4%", 9.5 -> "+9,5%"
@@ -70,33 +74,33 @@ export function formatDay(day: string): string {
 // "Last N months" windows offered only when the history is longer than the window
 const RANGE_WINDOWS = [12, 24, 60];
 
-// Range choices for a series: the windows shorter than the history, "all", then each year newest first
-export function buildRangeOptions(points: ForecastPointItem[]): ForecastRange[] {
-  const actualMonths = points.filter((p) => p.kind === 'ACTUAL').length;
+// Range choices for the monthly revenues: the windows shorter than the history, "all", then each year newest first
+export function buildRangeOptions(monthlyRevenues: ForecastMonthlyRevenueItem[]): ForecastRange[] {
+  const actualMonths = monthlyRevenues.filter((p) => p.valueType === 'ACTUAL').length;
   const windows = RANGE_WINDOWS.filter((size) => actualMonths > size).map(
     (size): ForecastRange => `last-${size}`,
   );
-  const years = [...new Set(points.map((p) => p.month.slice(0, 4)))].sort().reverse();
+  const years = [...new Set(monthlyRevenues.map((p) => p.monthStart.slice(0, 4)))].sort().reverse();
   const yearOptions = years.length > 1 ? years.map((year): ForecastRange => `year-${year}`) : [];
   return [...windows, 'all', ...yearOptions];
 }
 
-// Points inside a range; a window keeps the last N actual months and every forecast month
+// Monthly revenues inside a range; a window keeps the last N actual months and every forecast month
 export function filterByRange(
-  points: ForecastPointItem[],
+  monthlyRevenues: ForecastMonthlyRevenueItem[],
   range: ForecastRange,
-): ForecastPointItem[] {
+): ForecastMonthlyRevenueItem[] {
   if (range.startsWith('year-')) {
     const year = range.slice('year-'.length);
-    return points.filter((p) => p.month.startsWith(year));
+    return monthlyRevenues.filter((p) => p.monthStart.startsWith(year));
   }
   if (range.startsWith('last-')) {
     const size = Number(range.slice('last-'.length));
     const actualMonths = [
-      ...new Set(points.filter((p) => p.kind === 'ACTUAL').map((p) => p.month)),
+      ...new Set(monthlyRevenues.filter((p) => p.valueType === 'ACTUAL').map((p) => p.monthStart)),
     ];
     const firstMonth = actualMonths.at(-size) ?? actualMonths[0];
-    return firstMonth ? points.filter((p) => p.month >= firstMonth) : points;
+    return firstMonth ? monthlyRevenues.filter((p) => p.monthStart >= firstMonth) : monthlyRevenues;
   }
-  return points;
+  return monthlyRevenues;
 }
