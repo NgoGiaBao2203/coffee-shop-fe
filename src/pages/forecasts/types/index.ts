@@ -4,6 +4,8 @@ import type { ApiResponse, PaginationInfo, SortDirection } from '@/types/api';
 export type ForecastTrend = 'UP' | 'DOWN' | 'STABLE' | 'INSUFFICIENT_DATA';
 export type ForecastRunStatus = 'RUNNING' | 'SUCCESS' | 'FAILED';
 export type ForecastValueType = 'ACTUAL' | 'FORECAST';
+// Why the latest run failed, from its errorMessage (forecasts.runErrors.<code>)
+export type ForecastRunError = 'NO_SALES' | 'TRAINING_FAILED' | 'INTERRUPTED' | 'UNKNOWN';
 // Months shown in the chart and its table: all, the last N actual months (+ forecast), or one year
 export type ForecastRange = 'all' | `last-${number}` | `year-${string}`;
 export type ForecastTrendSortBy = 'drinkName' | 'trend' | 'changePct' | 'backtestWape';

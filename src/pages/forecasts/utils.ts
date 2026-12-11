@@ -1,5 +1,12 @@
 import { formatPrice } from '@/utils/formatPrice';
-import type { ForecastMonthlyRevenueItem, ForecastRange } from './types';
+import { RUN_ERROR } from './constants';
+import type { ForecastMonthlyRevenueItem, ForecastRange, ForecastRunError } from './types';
+
+// Code of an AI errorMessage for forecasts.runErrors.<code>; a text not in RUN_ERROR is UNKNOWN
+export function getRunError(errorMessage: string): ForecastRunError {
+  const entry = Object.entries(RUN_ERROR).find(([, text]) => text === errorMessage);
+  return entry ? (entry[0] as ForecastRunError) : 'UNKNOWN';
+}
 
 // "2026-11-01" -> "11/2026" (parsed by hand so the time zone can not shift the month)
 export function formatMonth(month: string): string {

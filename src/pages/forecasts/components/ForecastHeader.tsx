@@ -2,7 +2,7 @@ import { Alert, Button, Tooltip, Typography } from 'antd';
 import { CloudSyncOutlined, SyncOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import type { ForecastStatusResponse } from '../types';
-import { formatDateTime } from '../utils';
+import { formatDateTime, getRunError } from '../utils';
 
 interface ForecastHeaderProps {
   readonly status: ForecastStatusResponse | null;
@@ -30,6 +30,8 @@ export function ForecastHeader({
 }: ForecastHeaderProps) {
   const { t } = useTranslation();
   const runStatus = status?.latestRun?.status;
+  // BE sends errorMessage to OWNER only (null for MANAGER)
+  const errorMessage = status?.latestRun?.errorMessage;
   const updatedText = status?.lastUpdatedAt
     ? t('forecasts.lastUpdated', { time: formatDateTime(status.lastUpdatedAt) })
     : t('forecasts.noForecastYet');
@@ -73,7 +75,14 @@ export function ForecastHeader({
       {/* The page keeps showing the last successful run while a new one runs or after it fails */}
       {runStatus === 'RUNNING' && <Alert type="info" showIcon title={t('forecasts.runningNote')} />}
       {runStatus === 'FAILED' && (
-        <Alert type="warning" showIcon title={t('forecasts.failedNote')} />
+        <Alert
+          type="warning"
+          showIcon
+          title={t('forecasts.failedNote')}
+          description={
+            errorMessage ? t(`forecasts.runErrors.${getRunError(errorMessage)}`) : undefined
+          }
+        />
       )}
     </>
   );

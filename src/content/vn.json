@@ -243,6 +243,12 @@
     "noForecastYet": "Chưa có dự báo",
     "runningNote": "Đang chạy dự báo mới (thường vài phút). Trang vẫn hiển thị kết quả của lần cập nhật trước và sẽ tự cập nhật khi chạy xong.",
     "failedNote": "Lần chạy dự báo gần nhất bị lỗi. Trang đang hiển thị kết quả của lần cập nhật thành công trước đó.",
+    "runErrors": {
+      "NO_SALES": "Lý do: chưa có hóa đơn đã thanh toán nào của các món đang bán.",
+      "TRAINING_FAILED": "Lý do: dịch vụ AI gặp lỗi khi huấn luyện mô hình. Hãy thử cập nhật lại sau ít phút.",
+      "INTERRUPTED": "Lý do: lần chạy bị dừng giữa chừng (dịch vụ AI khởi động lại). Hãy bấm Cập nhật dự báo để chạy lại.",
+      "UNKNOWN": "Lý do: không xác định."
+    },
     "chartTitle": "Doanh thu theo tháng",
     "allDrinks": "Tất cả các món",
     "showTotal": "Quay về tất cả các món",

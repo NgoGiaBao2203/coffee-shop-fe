@@ -1,3 +1,12 @@
+import type { ForecastRunError } from './types';
+
+// Fixed errorMessage texts the AI service writes on a failed run, keyed by the code used in vn.json
+export const RUN_ERROR: Record<Exclude<ForecastRunError, 'UNKNOWN'>, string> = {
+  NO_SALES: 'No paid sales found for any active drink',
+  TRAINING_FAILED: 'Training failed, see service logs',
+  INTERRUPTED: 'Interrupted',
+};
+
 // While a run is RUNNING the status is fetched again this often, so the page updates by itself
 export const STATUS_POLL_MS = 15_000;
 
