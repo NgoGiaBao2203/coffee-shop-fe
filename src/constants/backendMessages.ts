@@ -131,7 +131,8 @@ export const BACKEND_MESSAGE_RULES: BackendMessageRule[] = [
   { match: ['password must not contain whitespace'], key: 'responses.EV013', field: 'newPassword' },
 
   // Revenue
-  { match: ['too many invoices to export'], key: 'revenues.exportTooMany' },
+  { match: ['are required to export'], key: 'revenues.exportNeedPeriod' },
+  { match: ['export period must not be longer'], key: 'revenues.exportPeriodTooLong' },
 
   // Forecasts
   { match: ['only the owner can refresh the forecast'], key: 'forecasts.runOwnerOnly' },

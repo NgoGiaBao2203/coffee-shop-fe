@@ -218,7 +218,7 @@
     "exportSuccess": "Đã xuất báo cáo doanh thu.",
     "filterAllType": "Tất cả thời gian",
     "exportNeedPeriod": "Chọn thời điểm cần lọc (ngày, tuần, tháng hoặc năm) trước khi xuất Excel.",
-    "exportTooMany": "Có quá nhiều hóa đơn để xuất (tối đa 20.000). Vui lòng thu hẹp bộ lọc."
+    "exportPeriodTooLong": "Chỉ xuất được tối đa 1 năm cho mỗi lần."
   },
   "forecasts": {
     "title": "Dự Báo Doanh Thu",

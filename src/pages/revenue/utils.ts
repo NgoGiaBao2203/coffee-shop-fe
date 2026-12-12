@@ -14,12 +14,9 @@ const UNIT_BY_TYPE = {
   YEAR: 'year',
 } as const;
 
-// e.g. doanh-thu_20261101_20261130.xlsx, no dates = doanh-thu_tat-ca.xlsx (same as the BE name)
-export function toExportFileName(startDate?: string, endDate?: string) {
-  if (!startDate && !endDate) return 'doanh-thu_tat-ca.xlsx';
-  const start = startDate ? startDate.replaceAll('-', '') : 'batdau';
-  const end = endDate ? endDate.replaceAll('-', '') : 'hientai';
-  return `doanh-thu_${start}_${end}.xlsx`;
+// e.g. doanh-thu_20261101_20261130.xlsx (same as the BE name)
+export function toExportFileName(startDate: string, endDate: string) {
+  return `doanh-thu_${startDate.replaceAll('-', '')}_${endDate.replaceAll('-', '')}.xlsx`;
 }
 
 // BE only accepts startDate - endDate (yyyy-MM-dd); the `vi` locale makes the week start on Monday

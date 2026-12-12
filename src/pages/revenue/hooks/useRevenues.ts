@@ -114,16 +114,17 @@ export function useRevenues() {
     setParams((prev) => ({ ...prev, page, size }));
   };
 
-  // "All time" exports everything; a day/week/month/year type needs its date picked first
-  const canExport = filterType === 'ALL' || !!(params.startDate && params.endDate);
+  // An export needs a period of at most one year: not "all time", and the date must be picked
+  const canExport = !!(params.startDate && params.endDate);
 
   // Export the filters currently applied to the table
   const handleExport = async () => {
-    if (!canExport) return;
+    const { startDate, endDate } = params;
+    if (!startDate || !endDate) return;
     setExportLoading(true);
     try {
       const file = await exportRevenuesApi(params);
-      downloadFile(file, toExportFileName(params.startDate, params.endDate));
+      downloadFile(file, toExportFileName(startDate, endDate));
       toast.success(t('revenues.exportSuccess'));
     } catch {
       // The api interceptor already shows the error notification
