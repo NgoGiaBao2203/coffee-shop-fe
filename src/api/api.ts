@@ -1,7 +1,7 @@
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios';
 import { notification } from 'antd';
 import i18n from 'i18next';
-import { ENV } from '@/constants/evn';
+import { ENV } from '@/constants/env';
 import { RESPONSE_CODE } from '@/constants/messages';
 import { store } from '@/store/store';
 import { clearProfile } from '@/store/authSlice';
@@ -18,7 +18,7 @@ declare module 'axios' {
 }
 
 export const api = axios.create({
-  baseURL: ENV.API_HOST,
+  baseURL: ENV.API_BASE_URL,
   headers: {
     'Content-Type': 'application/json',
   },

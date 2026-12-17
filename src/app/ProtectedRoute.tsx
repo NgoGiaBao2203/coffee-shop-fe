@@ -1,5 +1,5 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
-import { ENV } from '@/constants/evn';
+import { ENV } from '@/constants/env';
 import { useAppSelector } from '@/store/hooks';
 import { ROLES, canAccessPath, getHomePath } from '@/permission/roles';
 

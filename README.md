@@ -93,7 +93,7 @@ src/
 │   └── i18n.ts                     # i18next configuration — fixed to Vietnamese (vn)
 │
 ├── constants/
-│   ├── evn.ts                      # Typed ENV variables (VITE_API_HOST, VITE_ENABLE_MOCK)
+│   ├── env.ts                      # Typed ENV variables (VITE_API_BASE_URL, VITE_ENABLE_MOCK)
 │   └── messages.ts                 # RESPONSE_CODE enum matching backend ResponseCode
 │
 ├── content/
@@ -151,7 +151,7 @@ pages/<page-name>/
 
 | Variable | Development | Production |
 |---|---|---|
-| `VITE_API_HOST` | `http://localhost:8080` | Production API URL |
+| `VITE_API_BASE_URL` | `http://localhost:8080` | Production API URL |
 | `VITE_ENABLE_MOCK` | `true` — bypasses auth | `false` — login required |
 
 - Edit `.env.development` for local development values.
