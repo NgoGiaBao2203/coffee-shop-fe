@@ -90,7 +90,7 @@ export function DrinkMenu({ editor }: Props) {
         className="flex-nowrap! shrink-0 overflow-x-auto pb-1"
       />
 
-      <div className="max-h-[55dvh] min-h-[160px] overflow-y-auto pr-1 md:min-h-0 md:flex-1">
+      <div className="max-h-[55dvh] min-h-[160px] overflow-y-auto pr-1 md:max-h-none md:min-h-0 md:flex-1">
         {isMenuLoading && (
           <div className="flex justify-center py-8">
             <Spin />

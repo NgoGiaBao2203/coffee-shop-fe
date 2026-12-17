@@ -1,4 +1,4 @@
-import { ENV } from '@/constants/evn';
+import { ENV } from '@/constants/env';
 
 export function resolveImageUrl(imageUrl?: string | null): string {
   if (!imageUrl || !imageUrl.trim()) {
@@ -10,8 +10,8 @@ export function resolveImageUrl(imageUrl?: string | null): string {
     return imageUrl;
   }
 
-  // Use API_HOST from project ENV or fallback to local backend port
-  const backendBaseUrl = ENV?.API_HOST || 'http://localhost:8080';
+  // Use API_BASE_URL from project ENV or fallback to local backend port
+  const backendBaseUrl = ENV?.API_BASE_URL || 'http://localhost:8080';
   const normalizedPath = imageUrl.startsWith('/') ? imageUrl : `/${imageUrl}`;
 
   return `${backendBaseUrl}${normalizedPath}`;

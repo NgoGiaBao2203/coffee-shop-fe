@@ -1,5 +1,5 @@
 import type { MenuProps } from 'antd';
-import { ENV } from '@/constants/evn';
+import { ENV } from '@/constants/env';
 import { useAppSelector } from '@/store/hooks';
 import { canAccessPath } from './roles';
 

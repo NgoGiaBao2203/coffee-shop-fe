@@ -67,6 +67,11 @@ function InvoiceEditModalBody({ open, onClose, record, onSubmit, loading = false
       title={t('invoices.editTitle')}
       width={1280}
       mask={{ closable: !loading }}
+      // The modal follows the screen height: header and footer stay, the lists inside scroll
+      classNames={{
+        container: 'flex! max-h-[calc(100dvh-32px)] flex-col md:h-[calc(100dvh-32px)]',
+        body: 'flex min-h-0 flex-1 flex-col overflow-y-auto',
+      }}
       footer={
         // Total right above the submit buttons
         <div className="flex flex-col gap-2">
@@ -83,7 +88,7 @@ function InvoiceEditModalBody({ open, onClose, record, onSubmit, loading = false
         </div>
       }
     >
-      <div className="grid grid-cols-3 gap-x-4 gap-y-1 bg-gray-50 rounded-lg px-4 py-3 mb-4 text-sm">
+      <div className="grid shrink-0 grid-cols-1 gap-x-4 gap-y-1 bg-gray-50 rounded-lg px-4 py-3 text-sm sm:grid-cols-3">
         <div>
           <span className="text-gray-500">{t('invoices.shopName')}: </span>
           <span className="font-medium">{record.shopName}</span>

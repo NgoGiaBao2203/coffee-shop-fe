@@ -71,7 +71,7 @@ export function OrderCart({ editor }: Props) {
       </div>
       <TablePicker options={tableOptions} value={tableId} loading={loading} onChange={setTableId} />
 
-      <div className="flex max-h-[45dvh] min-h-[120px] flex-1 flex-col gap-1.5 overflow-y-auto pr-1 md:min-h-0">
+      <div className="flex max-h-[45dvh] min-h-[120px] flex-1 flex-col gap-1.5 overflow-y-auto pr-1 md:max-h-none md:min-h-0">
         {cart.length === 0 ? (
           <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={t('order.cartEmpty')} />
         ) : (

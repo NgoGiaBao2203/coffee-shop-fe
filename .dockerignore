@@ -1,0 +1,13 @@
+.git
+.github
+.claude
+.vscode
+node_modules
+dist
+reports
+api-docs
+*.md
+*.local
+.env
+Dockerfile
+.dockerignore
