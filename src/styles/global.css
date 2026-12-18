@@ -5,8 +5,9 @@
   min-height: calc(100vh - 330px);
 }
 
-@media (max-width: 768px) {
+/* Phones: height measured by useTableBodyHeight (toolbars wrap to a different number of rows) */
+@media (max-width: 767px) {
   .table-grid-wrapper .ant-table-body {
-    min-height: 280px;
+    min-height: var(--table-body-height, 240px);
   }
 }

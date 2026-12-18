@@ -1,6 +1,5 @@
-import { Layout, Menu, Typography, type MenuProps } from 'antd';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import { Layout, type MenuProps } from 'antd';
+import { NavMenu } from './NavMenu';
 
 const { Sider } = Layout;
 
@@ -11,11 +10,8 @@ interface SideBarProps {
   onBreakpoint?: (broken: boolean) => void;
 }
 
+// Desktop / tablet navigation; below "lg" it collapses to an icon rail with tooltips
 export function SideBar({ items, collapsed = false, onCollapse, onBreakpoint }: SideBarProps) {
-  const location = useLocation();
-  const navigate = useNavigate();
-  const { t } = useTranslation();
-
   return (
     <Sider
       collapsible
@@ -26,22 +22,7 @@ export function SideBar({ items, collapsed = false, onCollapse, onBreakpoint }: 
       theme="light"
       className="sticky! top-16 h-[calc(100vh-64px)] self-start shadow-md! flex flex-col"
     >
-      <div className="flex flex-col h-full overflow-hidden">
-        <Menu
-          mode="inline"
-          selectedKeys={[location.pathname]}
-          items={items}
-          onClick={({ key }) => navigate(key)}
-          className="flex-1 overflow-auto border-r-0"
-        />
-        {!collapsed && (
-          <div className="px-4 py-3 border-t border-gray-100">
-            <Typography.Text className="text-gray-400 text-xs block text-center">
-              &copy; {new Date().getFullYear()} {t('common.appName')}
-            </Typography.Text>
-          </div>
-        )}
-      </div>
+      <NavMenu items={items} collapsed={collapsed} />
     </Sider>
   );
 }

@@ -5,6 +5,7 @@ import { useAppSelector } from '@/store/hooks';
 import { ROLES } from '@/permission/roles';
 import { TableGrid, type AppColumnType } from '@/components/table/TableGrid';
 import { SearchInput } from '@/components/search/SearchInput';
+import { PageToolbar } from '@/components/toolbar/PageToolbar';
 import { useNotifyModal } from '@/components/modal/NotifyModal';
 import { useSearchValidation } from '@/hooks/useSearchValidation';
 import { useConfirmModal } from '@/components/modal/ConfirmModal';
@@ -84,27 +85,29 @@ export function CategoriesPage() {
         {t('categories.title')}
       </Typography.Title>
 
-      <div className="flex items-center gap-2 flex-wrap">
-        <div className="flex-1 min-w-48">
+      <PageToolbar
+        search={
           <SearchInput
             onSearch={handleCategorySearch}
             loading={searchLoading}
             placeholder={t('categories.searchPlaceholder')}
           />
-        </div>
-        {isOwner && (
-          <Select
-            allowClear
-            placeholder={t('categories.filterShop')}
-            options={shopOptions}
-            loading={optionsLoading}
-            value={currentShopId || undefined}
-            onChange={(val) => handleShopFilter(val ?? '')}
-            className="w-52"
-          />
-        )}
-        {!isStaff && <CreateButton onClick={() => setCreateOpen(true)} />}
-      </div>
+        }
+        filters={
+          isOwner && (
+            <Select
+              allowClear
+              placeholder={t('categories.filterShop')}
+              options={shopOptions}
+              loading={optionsLoading}
+              value={currentShopId || undefined}
+              onChange={(val) => handleShopFilter(val ?? '')}
+              className="w-52"
+            />
+          )
+        }
+        actions={!isStaff && <CreateButton onClick={() => setCreateOpen(true)} />}
+      />
 
       <TableGrid<CategoryItem>
         rowKey="categoryId"

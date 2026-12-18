@@ -24,7 +24,7 @@ export const NAV_PERMISSIONS: Record<string, Role[]> = {
 
 // Landing page per role: after login, on "/" and when opening a route the role cannot access
 const HOME_PATHS: Record<Role, string> = {
-  [ROLES.OWNER]: '/shop',
+  [ROLES.OWNER]: '/forecasts',
   [ROLES.MANAGER]: '/drinks',
   [ROLES.STAFF]: '/drinks',
 };

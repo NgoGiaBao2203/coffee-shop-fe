@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { TableGrid, type AppColumnType } from '@/components/table/TableGrid';
 import { SearchInput } from '@/components/search/SearchInput';
+import { PageToolbar } from '@/components/toolbar/PageToolbar';
 import { useNotifyModal } from '@/components/modal/NotifyModal';
 import { useConfirmModal } from '@/components/modal/ConfirmModal';
 import { useToast } from '@/components/toast/useToast';
@@ -171,16 +172,16 @@ export function ShopPage() {
         {t('shops.title')}
       </Typography.Title>
 
-      <div className="flex items-center gap-2 flex-wrap">
-        <div className="flex-1 min-w-48">
+      <PageToolbar
+        search={
           <SearchInput
             onSearch={handleSearch}
             loading={searchLoading}
             placeholder={t('shops.searchPlaceholder')}
           />
-        </div>
-        <CreateButton onClick={() => setCreateModalOpen(true)} />
-      </div>
+        }
+        actions={<CreateButton onClick={() => setCreateModalOpen(true)} />}
+      />
 
       <TableGrid<ShopItem>
         rowKey="shopId"

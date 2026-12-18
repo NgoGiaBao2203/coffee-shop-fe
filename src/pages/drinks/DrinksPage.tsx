@@ -2,8 +2,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { ShoppingCartOutlined } from '@ant-design/icons';
-import { Pagination, Empty, Spin, Button, Typography, Select, Tooltip } from 'antd';
+import { Pagination, Empty, Spin, Typography, Select, Tooltip } from 'antd';
 import { SearchInput } from '@/components/search/SearchInput';
+import { PageToolbar } from '@/components/toolbar/PageToolbar';
 import { useNotifyModal } from '@/components/modal/NotifyModal';
 import { useSearchValidation } from '@/hooks/useSearchValidation';
 import { useConfirmModal } from '@/components/modal/ConfirmModal';
@@ -20,6 +21,7 @@ import { DrinkEditModal } from './components/DrinkEditModal';
 import { DrinkDetailDrawer } from './components/DrinkDetailDrawer';
 import { DrinkDetailFormModal } from './components/DrinkDetailFormModal';
 import { CreateButton } from '@/components/button/CreateButton';
+import { ToolbarButton } from '@/components/button/ToolbarButton';
 
 export function DrinksPage() {
   const { t } = useTranslation();
@@ -277,46 +279,44 @@ export function DrinksPage() {
         {t('drinks.title')}
       </Typography.Title>
 
-      {/* Action Bar: Search input, shop filter for OWNER, and create button */}
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-        <div className="w-full min-w-0 sm:flex-1">
+      {/* Action Bar: Search input, shop filter for OWNER, order and create buttons */}
+      <PageToolbar
+        search={
           <SearchInput
             onSearch={handleDrinkSearch}
             loading={searchLoading}
             placeholder={t('drinks.searchPlaceholder')}
           />
-        </div>
-
-        {/* Shop Select Filter (OWNER role only) */}
-        {isOwner && (
-          <Select
-            allowClear
-            placeholder={t('staffs.filterShop')}
-            options={shopOptions}
-            loading={optionsLoading}
-            value={currentShopId || undefined}
-            onChange={(value) => handleShopFilter(value ?? '')}
-            className="w-full sm:w-52"
-          />
-        )}
-
-        {/* Create Order Button: opens the create-order page for the selected shop */}
-        <Tooltip title={canCreateOrder ? undefined : t('drinks.orderSelectShopHint')}>
-          <Button
-            icon={<ShoppingCartOutlined />}
-            disabled={!canCreateOrder}
-            onClick={handleOpenOrderPage}
-            className="w-full sm:w-auto"
-          >
-            {t('drinks.orderBtn')}
-          </Button>
-        </Tooltip>
-
-        {/* Create Drink Button (hidden for STAFF) */}
-        {!isStaff && (
-          <CreateButton onClick={() => setCreateOpen(true)} className="w-full sm:w-auto" />
-        )}
-      </div>
+        }
+        filters={
+          isOwner && (
+            <Select
+              allowClear
+              placeholder={t('staffs.filterShop')}
+              options={shopOptions}
+              loading={optionsLoading}
+              value={currentShopId || undefined}
+              onChange={(value) => handleShopFilter(value ?? '')}
+              className="w-52"
+            />
+          )
+        }
+        actions={
+          <>
+            {/* Create Order Button: opens the create-order page for the selected shop; icon only on phones */}
+            <Tooltip title={canCreateOrder ? undefined : t('drinks.orderSelectShopHint')}>
+              <ToolbarButton
+                icon={<ShoppingCartOutlined />}
+                disabled={!canCreateOrder}
+                onClick={handleOpenOrderPage}
+                label={t('drinks.orderBtn')}
+              />
+            </Tooltip>
+            {/* Create Drink Button (hidden for STAFF) */}
+            {!isStaff && <CreateButton onClick={() => setCreateOpen(true)} />}
+          </>
+        }
+      />
 
       {/* Grid container with drinks list */}
       <div className="relative min-h-0 w-full flex-1 overflow-y-auto rounded-lg border border-gray-200 bg-gray-50/30 p-2 sm:p-3">

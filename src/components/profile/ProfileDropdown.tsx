@@ -1,10 +1,13 @@
-import { Dropdown, Avatar, Space, Tag, type MenuProps } from 'antd';
-import { UserOutlined, LockOutlined, LogoutOutlined } from '@ant-design/icons';
+import { cloneElement, type CSSProperties, type ReactElement, type ReactNode } from 'react';
+import { Divider, Dropdown, theme, type MenuProps } from 'antd';
+import { LockOutlined, LogoutOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import { useAppSelector } from '@/store/hooks';
 import { useLogout } from '@/store/useLogout';
 import { useChangePassword } from '@/hooks/useChangePassword';
 import { ChangePasswordModal } from './ChangePasswordModal';
+import { ProfileAvatar } from './ProfileAvatar';
+import { ProfileInfoCard } from './ProfileInfoCard';
 
 export function ProfileDropdown() {
   const { t } = useTranslation();
@@ -18,18 +21,28 @@ export function ProfileDropdown() {
     handleChangePassword,
   } = useChangePassword();
 
+  const { token } = theme.useToken();
+
+  const popupStyle: CSSProperties = {
+    background: token.colorBgElevated,
+    borderRadius: token.borderRadiusLG,
+    boxShadow: token.boxShadowSecondary,
+  };
+
+  // The info card sits above the menu, outside it, so antd does not style it as a group title
+  const renderPopup = (menu: ReactNode) => (
+    <div style={popupStyle}>
+      <div className="px-4 pt-4 pb-3">
+        <ProfileInfoCard profile={profile} />
+      </div>
+      <Divider className="m-0!" />
+      {cloneElement(menu as ReactElement<{ style: CSSProperties }>, {
+        style: { boxShadow: 'none' },
+      })}
+    </div>
+  );
+
   const items: MenuProps['items'] = [
-    {
-      key: 'info',
-      type: 'group',
-      label: (
-        <div className="flex flex-col gap-1">
-          <span className="font-semibold text-sm text-gray-800">{profile?.fullName}</span>
-          <Tag color="blue">{profile?.roleName}</Tag>
-        </div>
-      ),
-    },
-    { type: 'divider' },
     {
       key: 'change-password',
       icon: <LockOutlined />,
@@ -48,17 +61,18 @@ export function ProfileDropdown() {
 
   return (
     <>
-      <Dropdown menu={{ items }} trigger={['click']} placement="bottomRight">
-        <Space className="cursor-pointer select-none rounded-lg px-3 py-1 transition-colors hover:bg-white/10">
-          <Avatar
-            icon={<UserOutlined />}
-            style={{
-              background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
-              boxShadow: '0 0 0 2px rgba(139,92,246,0.3)',
-            }}
-          />
-          <span className="hidden sm:inline text-white font-medium">{profile?.username}</span>
-        </Space>
+      <Dropdown
+        menu={{ items }}
+        popupRender={renderPopup}
+        trigger={['click']}
+        placement="bottomRight"
+      >
+        <div className="flex shrink-0 cursor-pointer select-none items-center gap-2 rounded-full p-1 leading-none transition-colors hover:bg-white/10 sm:pr-3">
+          <ProfileAvatar />
+          <span className="hidden sm:inline text-white font-medium">
+            {profile?.fullName || profile?.username}
+          </span>
+        </div>
       </Dropdown>
 
       <ChangePasswordModal
