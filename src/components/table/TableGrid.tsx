@@ -2,9 +2,6 @@ import {
   Table,
   Popconfirm,
   Space,
-  Pagination,
-  ConfigProvider,
-  Select,
   Empty,
   type TableColumnType,
   type TablePaginationConfig,
@@ -14,7 +11,7 @@ import type { ReactNode } from 'react';
 import { DeleteIconButton, EditIconButton } from '@/components/button/ActionIconButtons';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { useTableBodyHeight } from '@/hooks/useTableBodyHeight';
-import { useElementWidth } from '@/hooks/useElementWidth';
+import { PaginationBar } from '@/components/pagination/PaginationBar';
 
 /** Extended column type — adds `color` (text color for header + cells) on top of Ant Design's TableColumnType */
 export interface AppColumnType<T> extends TableColumnType<T> {
@@ -60,44 +57,6 @@ export interface TableGridProps<T extends object> {
   readonly rowClassName?: (record: T) => string;
 }
 
-// Small antd pagination (phones only): 24px minimum per item, ~7px per digit + 12px padding.
-// The gap between items is cut from antd's 4px to 1px so the full page list fits more often.
-const PAGE_ITEM_MIN = 24;
-const PAGE_ITEM_GAP = 1;
-// marginXXS is the item spacing of the small size only, so desktop (default size) is unaffected
-const PAGINATION_THEME = { components: { Pagination: { marginXXS: PAGE_ITEM_GAP } } };
-const PAGE_DIGIT_WIDTH = 7;
-const PAGE_ITEM_PADDING = 12;
-
-function pageItemWidth(page: number): number {
-  return Math.max(PAGE_ITEM_MIN, String(page).length * PAGE_DIGIT_WIDTH + PAGE_ITEM_PADDING);
-}
-
-/**
- * antd's full pagination shows 11 items when the current page is in the middle
- * (‹ 1 … 4 5 6 7 8 … last ›). On a narrow phone that overflows, so switch to showLessItems
- * (‹ 1 … 5 6 7 … last ›) only when the measured row is too narrow for the full list.
- */
-function shouldShowLessPages(
-  isMobile: boolean,
-  rowWidth: number,
-  currentPage: number | undefined,
-  total: number | undefined,
-  pageSize: number,
-): boolean {
-  const current = currentPage ?? 1;
-  const totalPages = Math.ceil((total ?? 0) / pageSize);
-  const isMidRange = current >= 5 && current <= totalPages - 4;
-  if (!isMobile || !isMidRange || rowWidth === 0) return false;
-  // prev, next, first page and the two "…" are minimum width; 5 middle pages + last page vary
-  const fullWidth =
-    5 * PAGE_ITEM_MIN +
-    5 * pageItemWidth(current + 2) +
-    pageItemWidth(totalPages) +
-    11 * PAGE_ITEM_GAP;
-  return fullWidth > rowWidth;
-}
-
 export function TableGrid<T extends object>({
   columns,
   dataSource,
@@ -124,8 +83,6 @@ export function TableGrid<T extends object>({
   const isMobile = useIsMobile();
   // Phones: toolbars wrap to more rows, so the body height is measured instead of a fixed calc
   const { wrapperRef, bodyHeight, wrapperStyle } = useTableBodyHeight(isMobile);
-  // Pagination row width, to decide how many page links fit
-  const { ref: paginationRowRef, width: paginationRowWidth } = useElementWidth<HTMLDivElement>();
 
   const actionColumn: TableColumnType<T> = {
     key: '_actions',
@@ -175,7 +132,6 @@ export function TableGrid<T extends object>({
   };
 
   const pageSize = currentPageSize ?? 10;
-  const pageSizeOptions = [10, 15, 20];
 
   const allColumns: AppColumnType<T>[] =
     onEdit || onDelete || onDeleteClick || renderExtraActions
@@ -237,38 +193,12 @@ export function TableGrid<T extends object>({
       />
 
       {showCustomPagination && (
-        <div ref={paginationRowRef} className="flex flex-col md:flex-row items-center gap-2 mt-1">
-          <span className="hidden md:block md:flex-1" />
-          {/* Phones: same numbered pagination as desktop, smaller; fewer links only when they do not fit */}
-          <ConfigProvider theme={PAGINATION_THEME}>
-            <Pagination
-              current={currentPage}
-              pageSize={pageSize}
-              total={total}
-              size={isMobile ? 'small' : undefined}
-              showLessItems={shouldShowLessPages(
-                isMobile,
-                paginationRowWidth,
-                currentPage,
-                total,
-                pageSize,
-              )}
-              showSizeChanger={false}
-              onChange={(page) => onPageChange?.(page, pageSize)}
-            />
-          </ConfigProvider>
-          <div className="w-full md:w-auto md:flex-1 flex justify-end">
-            <Select
-              value={pageSize}
-              onChange={(newSize) => onPageChange?.(1, newSize)}
-              options={pageSizeOptions.map((s) => ({
-                value: s,
-                label: `${s} / ${t('table.perPage')}`,
-              }))}
-              style={{ width: 110 }}
-            />
-          </div>
-        </div>
+        <PaginationBar
+          current={currentPage}
+          pageSize={pageSize}
+          total={total}
+          onChange={(page, size) => onPageChange?.(page, size)}
+        />
       )}
     </div>
   );

@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
-import { Typography, Select, Pagination, Empty, Spin } from 'antd';
+import { Typography, Select, Empty, Spin } from 'antd';
 import { useTranslation } from 'react-i18next';
 import { useAppSelector } from '@/store/hooks';
 import { ROLES } from '@/permission/roles';
 import { SearchInput } from '@/components/search/SearchInput';
 import { PageToolbar } from '@/components/toolbar/PageToolbar';
+import { PaginationBar } from '@/components/pagination/PaginationBar';
 import { AppFormDrawer, type FormFieldConfig } from '@/components/form/AppFormDrawer';
 import { useNotifyModal } from '@/components/modal/NotifyModal';
 import { useConfirmModal } from '@/components/modal/ConfirmModal';
@@ -250,32 +251,12 @@ export function TablesPage() {
       </div>
 
       {/* Pagination */}
-      <div className="flex items-center justify-between mt-1 w-full">
-        <div className="flex-1" />
-
-        <div className="flex-1 flex justify-center">
-          <Pagination
-            current={currentPage}
-            pageSize={currentPageSize}
-            total={totalElements}
-            onChange={(p, ps) => handlePageChange(p, ps)}
-            showSizeChanger={false}
-          />
-        </div>
-
-        <div className="flex-1 flex justify-end">
-          <Select
-            value={currentPageSize}
-            onChange={(val) => handlePageChange(1, Number(val))}
-            options={[
-              { value: 10, label: `10 / ${t('table.perPage')}` },
-              { value: 15, label: `15 / ${t('table.perPage')}` },
-              { value: 20, label: `20 / ${t('table.perPage')}` },
-            ]}
-            style={{ width: 120 }}
-          />
-        </div>
-      </div>
+      <PaginationBar
+        current={currentPage}
+        pageSize={currentPageSize}
+        total={totalElements}
+        onChange={handlePageChange}
+      />
 
       {/* Detail Drawer */}
       <AppFormDrawer<TableItem>

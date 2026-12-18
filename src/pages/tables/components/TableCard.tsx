@@ -1,4 +1,5 @@
-import { Button, Tooltip } from 'antd';
+import { Button } from 'antd';
+import { ButtonTooltip } from '@/components/button/ButtonTooltip';
 import { useTranslation } from 'react-i18next';
 import type { TableItem } from '../types';
 import { getTableCardStyle, TABLE_STATUS_ACTIONS, tableStatusKey } from '../utils/utils';
@@ -71,7 +72,12 @@ export function TableCard({
           {TABLE_STATUS_ACTIONS.map((action) => {
             const isCurrent = record.status === action.status;
             return (
-              <Tooltip key={action.status} title={t(action.labelKey)}>
+              <ButtonTooltip
+                key={action.status}
+                title={t(action.labelKey)}
+                disabled={statusLoading && !isCurrent}
+                className="w-full"
+              >
                 <Button
                   size="small"
                   block
@@ -88,7 +94,7 @@ export function TableCard({
                 >
                   <span className="truncate">{t(action.shortLabelKey)}</span>
                 </Button>
-              </Tooltip>
+              </ButtonTooltip>
             );
           })}
         </div>

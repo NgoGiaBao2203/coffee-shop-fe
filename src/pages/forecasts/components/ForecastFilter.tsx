@@ -1,4 +1,5 @@
-import { Button, Select, Tooltip } from 'antd';
+import { Button, Select } from 'antd';
+import { ButtonTooltip } from '@/components/button/ButtonTooltip';
 import { ReloadOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import { SearchInput } from '@/components/search/SearchInput';
@@ -77,7 +78,11 @@ export function ForecastFilter({
           />
         )}
 
-        <Tooltip title={canResetFilter ? undefined : t('forecasts.filterResetDisabled')}>
+        <ButtonTooltip
+          title={t('forecasts.filterResetDisabled')}
+          disabled={!canResetFilter}
+          className="w-full sm:w-auto mt-1 sm:mt-0"
+        >
           <Button
             icon={<ReloadOutlined />}
             onClick={onResetFilter}
@@ -86,7 +91,7 @@ export function ForecastFilter({
           >
             {t('forecasts.filterReset')}
           </Button>
-        </Tooltip>
+        </ButtonTooltip>
       </div>
     </div>
   );

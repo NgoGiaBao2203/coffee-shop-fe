@@ -2,8 +2,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { ShoppingCartOutlined } from '@ant-design/icons';
-import { Pagination, Empty, Spin, Typography, Select, Tooltip } from 'antd';
+import { Empty, Spin, Typography, Select } from 'antd';
 import { SearchInput } from '@/components/search/SearchInput';
+import { PaginationBar } from '@/components/pagination/PaginationBar';
 import { PageToolbar } from '@/components/toolbar/PageToolbar';
 import { useNotifyModal } from '@/components/modal/NotifyModal';
 import { useSearchValidation } from '@/hooks/useSearchValidation';
@@ -22,6 +23,7 @@ import { DrinkDetailDrawer } from './components/DrinkDetailDrawer';
 import { DrinkDetailFormModal } from './components/DrinkDetailFormModal';
 import { CreateButton } from '@/components/button/CreateButton';
 import { ToolbarButton } from '@/components/button/ToolbarButton';
+import { ButtonTooltip } from '@/components/button/ButtonTooltip';
 
 export function DrinksPage() {
   const { t } = useTranslation();
@@ -304,14 +306,14 @@ export function DrinksPage() {
         actions={
           <>
             {/* Create Order Button: opens the create-order page for the selected shop; icon only on phones */}
-            <Tooltip title={canCreateOrder ? undefined : t('drinks.orderSelectShopHint')}>
+            <ButtonTooltip title={t('drinks.orderSelectShopHint')} disabled={!canCreateOrder}>
               <ToolbarButton
                 icon={<ShoppingCartOutlined />}
                 disabled={!canCreateOrder}
                 onClick={handleOpenOrderPage}
                 label={t('drinks.orderBtn')}
               />
-            </Tooltip>
+            </ButtonTooltip>
             {/* Create Drink Button (hidden for STAFF) */}
             {!isStaff && <CreateButton onClick={() => setCreateOpen(true)} />}
           </>
@@ -349,43 +351,12 @@ export function DrinksPage() {
         )}
       </div>
 
-      {/* Pagination Controls */}
-      <div className="mt-2 flex w-full flex-col items-center gap-3 sm:flex-row sm:justify-between">
-        <div className="hidden sm:block sm:w-[120px]" />
-
-        <div className="flex justify-center">
-          <Pagination
-            current={currentPage}
-            pageSize={currentPageSize}
-            total={totalElements}
-            onChange={(page, pageSize) => handlePageChange(page, pageSize)}
-            showSizeChanger={false}
-          />
-        </div>
-
-        {/* Page size selection */}
-        <div className="flex w-full justify-end sm:w-[120px]">
-          <Select
-            value={currentPageSize}
-            onChange={(value) => handlePageChange(1, Number(value))}
-            options={[
-              {
-                value: 10,
-                label: `10 / ${t('table.perPage')}`,
-              },
-              {
-                value: 15,
-                label: `15 / ${t('table.perPage')}`,
-              },
-              {
-                value: 20,
-                label: `20 / ${t('table.perPage')}`,
-              },
-            ]}
-            className="w-full sm:w-[120px]"
-          />
-        </div>
-      </div>
+      <PaginationBar
+        current={currentPage}
+        pageSize={currentPageSize}
+        total={totalElements}
+        onChange={handlePageChange}
+      />
 
       {/* Drink Details Drawer */}
       <DrinkDetailDrawer

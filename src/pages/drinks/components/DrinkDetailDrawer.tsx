@@ -1,4 +1,5 @@
-import { Button, Drawer, Empty, Spin, Tag, Tooltip, Typography } from 'antd';
+import { Button, Drawer, Empty, Spin, Tag, Typography } from 'antd';
+import { ButtonTooltip } from '@/components/button/ButtonTooltip';
 import { PlusOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import { resolveImageUrl } from '@/utils/image';
@@ -61,6 +62,7 @@ export function DrinkDetailDrawer({
   const inactiveReason = isActive ? undefined : t('drinkDetails.inactiveNotice');
   const addSizeDisabledReason =
     inactiveReason ?? (hasAvailableSize ? undefined : t('drinkDetails.allSizesAdded'));
+  const isAddSizeDisabled = !isActive || detailLoading || !hasAvailableSize;
 
   return (
     <Drawer
@@ -133,17 +135,17 @@ export function DrinkDetailDrawer({
 
                 {/* Add new size for OWNER and MANAGER */}
                 {!isStaff && onAdd && (
-                  <Tooltip title={addSizeDisabledReason}>
+                  <ButtonTooltip title={addSizeDisabledReason} disabled={isAddSizeDisabled}>
                     <Button
                       type="primary"
                       size="small"
                       icon={<PlusOutlined />}
-                      disabled={!isActive || detailLoading || !hasAvailableSize}
+                      disabled={isAddSizeDisabled}
                       onClick={onAdd}
                     >
                       {t('drinkDetails.addSize')}
                     </Button>
-                  </Tooltip>
+                  </ButtonTooltip>
                 )}
               </div>
 

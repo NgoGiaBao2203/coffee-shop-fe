@@ -1,4 +1,5 @@
-import { Alert, Button, Tooltip, Typography } from 'antd';
+import { Alert, Button, Typography } from 'antd';
+import { ButtonTooltip } from '@/components/button/ButtonTooltip';
 import { CloudSyncOutlined, SyncOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import type { ForecastStatusResponse } from '../types';
@@ -56,7 +57,11 @@ export function ForecastHeader({
             {t('forecasts.reload')}
           </Button>
           {isOwner && (
-            <Tooltip title={isRunning ? t('forecasts.runInProgress') : undefined}>
+            <ButtonTooltip
+              title={t('forecasts.runInProgress')}
+              disabled={isRunning}
+              className="w-full sm:w-auto"
+            >
               <Button
                 type="primary"
                 icon={<CloudSyncOutlined />}
@@ -67,7 +72,7 @@ export function ForecastHeader({
               >
                 {t('forecasts.runForecast')}
               </Button>
-            </Tooltip>
+            </ButtonTooltip>
           )}
         </div>
       </div>
