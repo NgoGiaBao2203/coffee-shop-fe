@@ -1,7 +1,8 @@
 {
   "common": {
-    "appName": "Hoa Yên Coffee",
+    "appName": "Hoa Yên Coffee - Quản Trị Chuỗi",
     "appNameShort": "HYC",
+    "systemName": "Hệ thống quản lý chuỗi quán cà phê",
     "loading": "Đang tải...",
     "ok": "OK",
     "error": "Lỗi",
@@ -438,6 +439,10 @@
     "resetPassword": "Đặt lại mật khẩu"
   },
   "profile": {
+    "username": "Tên đăng nhập",
+    "email": "Email",
+    "phoneNumber": "Số điện thoại",
+    "shopName": "Chi nhánh",
     "changePassword": "Đổi mật khẩu",
     "logout": "Đăng xuất",
     "currentPassword": "Mật khẩu hiện tại",

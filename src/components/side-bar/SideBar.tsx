@@ -37,7 +37,7 @@ export function SideBar({ items, collapsed = false, onCollapse, onBreakpoint }: 
         {!collapsed && (
           <div className="px-4 py-3 border-t border-gray-100">
             <Typography.Text className="text-gray-400 text-xs block text-center">
-              &copy; {new Date().getFullYear()} {t('common.appName')}
+              &copy; {new Date().getFullYear()} {t('common.systemName')}
             </Typography.Text>
           </div>
         )}
