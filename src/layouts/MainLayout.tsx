@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Grid, Layout, Typography } from 'antd';
+import { Button, Layout, Typography } from 'antd';
 import {
   CoffeeOutlined,
   FileTextOutlined,
@@ -19,15 +19,15 @@ import { ProfileDropdown } from '@/components/profile/ProfileDropdown';
 import { useNavItems } from '@/permission/useNavItems';
 import { ROLES } from '@/permission/roles';
 import { useAppSelector } from '@/store/hooks';
+import { useIsMobile } from '@/hooks/useIsMobile';
 
 const { Header, Content } = Layout;
 
 export function MainLayout() {
   const [collapsed, setCollapsed] = useState(false);
   const [showMobileNav, setShowMobileNav] = useState(false);
-  // Phones (< md, 768px) hide the sidebar and open the menu in a drawer instead
-  const screens = Grid.useBreakpoint();
-  const isMobile = !screens.md;
+  // Phones hide the sidebar and open the menu in a drawer instead
+  const isMobile = useIsMobile();
   const { t } = useTranslation();
   const profile = useAppSelector((state) => state.auth.profile);
   // OWNER sees the chain name; MANAGER / STAFF see the shop they are assigned to
@@ -98,7 +98,8 @@ export function MainLayout() {
         <Layout>
           <Content
             className="p-3 md:p-4 overflow-hidden"
-            style={{ height: 'calc(100dvh - 64px)', overflowY: 'hidden' }}
+            // Phones scroll the whole page, so content below the table (pagination) stays reachable
+            style={{ height: 'calc(100dvh - 64px)', overflowY: isMobile ? 'auto' : 'hidden' }}
           >
             <Outlet />
           </Content>

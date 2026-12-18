@@ -6,6 +6,7 @@ import { useAppSelector } from '@/store/hooks';
 import { ROLES } from '@/permission/roles';
 import { TableGrid, type AppColumnType } from '@/components/table/TableGrid';
 import { SearchInput } from '@/components/search/SearchInput';
+import { PageToolbar } from '@/components/toolbar/PageToolbar';
 import { useNotifyModal } from '@/components/modal/NotifyModal';
 import { useConfirmModal } from '@/components/modal/ConfirmModal';
 import { InvoiceEditModal } from './components/InvoiceEditModal';
@@ -247,41 +248,44 @@ export function InvoicesPage() {
         {t('invoices.title')}
       </Typography.Title>
 
-      <div className="flex items-center gap-2 flex-wrap">
-        <div className="flex-1 min-w-48">
+      <PageToolbar
+        search={
           <SearchInput
             onSearch={handleSearch}
             loading={searchLoading}
             placeholder={t('invoices.searchPlaceholder')}
           />
-        </div>
+        }
+        filters={
+          <>
+            <Select
+              allowClear
+              placeholder={t('invoices.filterStatus')}
+              value={currentStatus || undefined}
+              onChange={(val) => handleStatusFilter(val ?? '')}
+              className="w-40"
+              options={[
+                { label: t('invoices.statusOptions.serving'), value: '0' },
+                { label: t('invoices.statusOptions.paid'), value: '1' },
+                { label: t('invoices.statusOptions.cancelled'), value: '2' },
+              ]}
+            />
 
-        <Select
-          allowClear
-          placeholder={t('invoices.filterStatus')}
-          value={currentStatus || undefined}
-          onChange={(val) => handleStatusFilter(val ?? '')}
-          className="w-40"
-          options={[
-            { label: t('invoices.statusOptions.serving'), value: '0' },
-            { label: t('invoices.statusOptions.paid'), value: '1' },
-            { label: t('invoices.statusOptions.cancelled'), value: '2' },
-          ]}
-        />
-
-        {/* Shop filter dropdown: Only to Owner */}
-        {isOwner && (
-          <Select
-            allowClear
-            placeholder={t('invoices.filterShop')}
-            options={shopOptions}
-            loading={optionsLoading}
-            value={currentShopId || undefined}
-            onChange={(val) => handleShopFilter(val ?? '')}
-            className="w-52"
-          />
-        )}
-      </div>
+            {/* Shop filter dropdown: Only to Owner */}
+            {isOwner && (
+              <Select
+                allowClear
+                placeholder={t('invoices.filterShop')}
+                options={shopOptions}
+                loading={optionsLoading}
+                value={currentShopId || undefined}
+                onChange={(val) => handleShopFilter(val ?? '')}
+                className="w-52"
+              />
+            )}
+          </>
+        }
+      />
 
       <TableGrid<InvoiceItem>
         rowKey="invoiceId"

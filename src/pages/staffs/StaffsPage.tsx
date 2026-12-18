@@ -5,6 +5,7 @@ import { useAppSelector } from '@/store/hooks';
 import { ROLES } from '@/permission/roles';
 import { TableGrid, type AppColumnType } from '@/components/table/TableGrid';
 import { SearchInput } from '@/components/search/SearchInput';
+import { PageToolbar } from '@/components/toolbar/PageToolbar';
 import { useNotifyModal } from '@/components/modal/NotifyModal';
 import { useConfirmModal } from '@/components/modal/ConfirmModal';
 import { AppFormDrawer, type FormFieldConfig } from '@/components/form/AppFormDrawer';
@@ -170,38 +171,40 @@ export function StaffsPage() {
         {t('staffs.title')}
       </Typography.Title>
 
-      <div className="flex items-center gap-2 flex-wrap">
-        <div className="flex-1 min-w-48">
+      <PageToolbar
+        search={
           <SearchInput
             onSearch={handleStaffSearch}
             loading={searchLoading}
             placeholder={t('staffs.searchPlaceholder')}
           />
-        </div>
-        {!isManager && (
-          <>
-            <Select
-              allowClear
-              placeholder={t('staffs.filterRole')}
-              options={roleOptions}
-              loading={optionsLoading}
-              value={currentRoleId || undefined}
-              onChange={(val) => handleRoleFilter(val ?? '')}
-              className="w-44"
-            />
-            <Select
-              allowClear
-              placeholder={t('staffs.filterShop')}
-              options={shopOptions}
-              loading={optionsLoading}
-              value={currentBranchShopId || undefined}
-              onChange={(val) => handleShopFilter(val ?? '')}
-              className="w-52"
-            />
-          </>
-        )}
-        <CreateButton onClick={() => setCreateOpen(true)} />
-      </div>
+        }
+        filters={
+          !isManager && (
+            <>
+              <Select
+                allowClear
+                placeholder={t('staffs.filterRole')}
+                options={roleOptions}
+                loading={optionsLoading}
+                value={currentRoleId || undefined}
+                onChange={(val) => handleRoleFilter(val ?? '')}
+                className="w-44"
+              />
+              <Select
+                allowClear
+                placeholder={t('staffs.filterShop')}
+                options={shopOptions}
+                loading={optionsLoading}
+                value={currentBranchShopId || undefined}
+                onChange={(val) => handleShopFilter(val ?? '')}
+                className="w-52"
+              />
+            </>
+          )
+        }
+        actions={<CreateButton onClick={() => setCreateOpen(true)} />}
+      />
 
       <TableGrid<StaffItem>
         rowKey={(record) => `${record.profileId}-${record.shopName ?? ''}`}

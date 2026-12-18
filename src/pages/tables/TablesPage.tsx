@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useAppSelector } from '@/store/hooks';
 import { ROLES } from '@/permission/roles';
 import { SearchInput } from '@/components/search/SearchInput';
+import { PageToolbar } from '@/components/toolbar/PageToolbar';
 import { AppFormDrawer, type FormFieldConfig } from '@/components/form/AppFormDrawer';
 import { useNotifyModal } from '@/components/modal/NotifyModal';
 import { useConfirmModal } from '@/components/modal/ConfirmModal';
@@ -177,43 +178,45 @@ export function TablesPage() {
       </Typography.Title>
 
       {/* Toolbar: search, status filter, branch filter (OWNER only), and create action */}
-      <div className="flex items-center gap-2 flex-wrap">
-        <div className="flex-1 min-w-48">
+      <PageToolbar
+        search={
           <SearchInput
             onSearch={handleTableSearch}
             loading={searchLoading}
             placeholder={t('tables.searchPlaceholder')}
           />
-        </div>
+        }
+        filters={
+          <>
+            <Select
+              allowClear
+              placeholder={t('tables.filterStatus')}
+              value={currentStatus}
+              onChange={(val) => handleStatusFilter(val)}
+              className="w-48"
+              options={[
+                { value: 1, label: t('tables.statusOptions.available') },
+                { value: 2, label: t('tables.statusOptions.occupied') },
+                { value: 3, label: t('tables.statusOptions.reserved') },
+              ]}
+            />
 
-        <Select
-          allowClear
-          placeholder={t('tables.filterStatus')}
-          value={currentStatus}
-          onChange={(val) => handleStatusFilter(val)}
-          className="w-48"
-          options={[
-            { value: 1, label: t('tables.statusOptions.available') },
-            { value: 2, label: t('tables.statusOptions.occupied') },
-            { value: 3, label: t('tables.statusOptions.reserved') },
-          ]}
-        />
-
-        {isOwner && (
-          <Select
-            allowClear
-            placeholder={t('tables.filterShop')}
-            options={shopOptions}
-            loading={optionsLoading}
-            value={currentShopId || undefined}
-            onChange={(val) => handleShopFilter(val ?? '')}
-            className="w-52"
-            showSearch={{ optionFilterProp: 'label' }}
-          />
-        )}
-
-        {!isStaff && <CreateButton onClick={() => setCreateOpen(true)} />}
-      </div>
+            {isOwner && (
+              <Select
+                allowClear
+                placeholder={t('tables.filterShop')}
+                options={shopOptions}
+                loading={optionsLoading}
+                value={currentShopId || undefined}
+                onChange={(val) => handleShopFilter(val ?? '')}
+                className="w-52"
+                showSearch={{ optionFilterProp: 'label' }}
+              />
+            )}
+          </>
+        }
+        actions={!isStaff && <CreateButton onClick={() => setCreateOpen(true)} />}
+      />
 
       {/* Table cards square grid */}
       <div className="relative min-h-0 w-full flex-1 overflow-y-auto rounded-lg border border-gray-200 bg-slate-50 p-3">
