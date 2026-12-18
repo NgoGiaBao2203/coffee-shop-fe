@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Button, Tooltip, Typography } from 'antd';
+import { Button, Typography } from 'antd';
+import { ButtonTooltip } from '@/components/button/ButtonTooltip';
 import { FileExcelOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import { useAppSelector } from '@/store/hooks';
@@ -137,7 +138,11 @@ export function RevenuesPage() {
             <span className="text-sm font-medium">{t('revenues.totalRevenue')}:</span>
             <span className="text-base font-bold">{formatCurrency(totalRevenue)}</span>
           </div>
-          <Tooltip title={canExport ? undefined : t('revenues.exportNeedPeriod')}>
+          <ButtonTooltip
+            title={t('revenues.exportNeedPeriod')}
+            disabled={!canExport}
+            className="w-full sm:w-auto"
+          >
             <Button
               icon={<FileExcelOutlined />}
               loading={exportLoading}
@@ -147,7 +152,7 @@ export function RevenuesPage() {
             >
               {t('revenues.exportExcel')}
             </Button>
-          </Tooltip>
+          </ButtonTooltip>
         </div>
       </div>
 

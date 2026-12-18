@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, Tooltip } from 'antd';
+import { Button } from 'antd';
+import { ButtonTooltip } from './ButtonTooltip';
 
 interface SubmitButtonsProps {
   readonly onCancel: () => void;
@@ -39,7 +40,11 @@ export function SubmitButtons({
     </Button>
   );
   const submitButton = (
-    <Tooltip key="submit" title={disabled ? disabledReason : undefined}>
+    <ButtonTooltip
+      key="submit"
+      title={disabled ? disabledReason : undefined}
+      disabled={disabled || cancelLoading}
+    >
       <Button
         type="primary"
         loading={loading}
@@ -48,8 +53,13 @@ export function SubmitButtons({
       >
         {submitText ?? t('form.save')}
       </Button>
-    </Tooltip>
+    </ButtonTooltip>
   );
 
-  return <>{submitFirst ? [submitButton, cancelButton] : [cancelButton, submitButton]}</>;
+  // gap-2 instead of antd's footer "button + button" margin, which a wrapped disabled button breaks
+  return (
+    <div className="inline-flex gap-2">
+      {submitFirst ? [submitButton, cancelButton] : [cancelButton, submitButton]}
+    </div>
+  );
 }

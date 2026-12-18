@@ -1,7 +1,8 @@
 import type { ComponentType, CSSProperties, MouseEvent, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DeleteOutlined, EditOutlined, KeyOutlined } from '@ant-design/icons';
-import { Button, Tooltip, type ButtonProps } from 'antd';
+import { Button, type ButtonProps } from 'antd';
+import { ButtonTooltip } from './ButtonTooltip';
 
 interface ActionIconButtonProps {
   readonly onClick: (event: MouseEvent<HTMLElement>) => void;
@@ -40,7 +41,10 @@ export function ActionIconButton({
   const label = t(labelKey);
 
   return (
-    <Tooltip title={props.disabled ? (disabledReason ?? label) : label}>
+    <ButtonTooltip
+      title={props.disabled ? (disabledReason ?? label) : label}
+      disabled={props.disabled}
+    >
       <Button
         danger={danger}
         type="text"
@@ -50,7 +54,7 @@ export function ActionIconButton({
         icon={<Icon className={iconClassName} style={{ fontSize: iconSize }} />}
         {...props}
       />
-    </Tooltip>
+    </ButtonTooltip>
   );
 }
 
