@@ -1,7 +1,7 @@
 {
   "common": {
     "appName": "Hoa Yên Coffee - Quản Trị Chuỗi",
-    "appNameShort": "HYC",
+    "appNameShort": "HYC - QTC",
     "systemName": "Hệ thống quản lý chuỗi quán cà phê",
     "loading": "Đang tải...",
     "ok": "OK",
@@ -471,7 +471,8 @@
     "staffs": "Nhân Viên",
     "shops": "Chi Nhánh",
     "tables": "Bàn",
-    "forecasts": "Dự Báo"
+    "forecasts": "Dự Báo",
+    "openMenu": "Mở menu"
   },
   "login": {
     "title": "Chào Mừng Trở Lại",

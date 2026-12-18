@@ -1,5 +1,5 @@
 import { cloneElement, type CSSProperties, type ReactElement, type ReactNode } from 'react';
-import { Divider, Dropdown, Space, theme, type MenuProps } from 'antd';
+import { Divider, Dropdown, theme, type MenuProps } from 'antd';
 import { LockOutlined, LogoutOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import { useAppSelector } from '@/store/hooks';
@@ -67,12 +67,12 @@ export function ProfileDropdown() {
         trigger={['click']}
         placement="bottomRight"
       >
-        <Space className="cursor-pointer select-none rounded-full py-1 pl-1 pr-3 leading-none transition-colors hover:bg-white/10">
+        <div className="flex shrink-0 cursor-pointer select-none items-center gap-2 rounded-full p-1 leading-none transition-colors hover:bg-white/10 sm:pr-3">
           <ProfileAvatar />
           <span className="hidden sm:inline text-white font-medium">
             {profile?.fullName || profile?.username}
           </span>
-        </Space>
+        </div>
       </Dropdown>
 
       <ChangePasswordModal
