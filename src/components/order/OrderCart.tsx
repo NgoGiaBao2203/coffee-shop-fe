@@ -61,17 +61,19 @@ export function OrderCart({ editor }: Props) {
   } = editor;
 
   return (
-    // Left border separates the order panel from the menu on md+ (stacked on small screens)
-    <div className="flex min-h-0 flex-col gap-2 border-t border-gray-200 pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-4">
+    // Phones: the whole panel scrolls. md+: only the cart lines scroll, a border splits it from the menu
+    <div className="flex min-h-0 flex-1 flex-col gap-2 border-gray-200 max-md:overflow-y-auto md:border-l md:pl-4">
       <div className="flex items-center justify-between">
-        <Typography.Text strong>{t('order.cart')}</Typography.Text>
+        <Typography.Text strong className="max-md:hidden">
+          {t('order.cart')}
+        </Typography.Text>
         <Typography.Text type="secondary" className="text-xs">
           {t('order.tableAvailableCount', { count: tableOptions.length })}
         </Typography.Text>
       </div>
       <TablePicker options={tableOptions} value={tableId} loading={loading} onChange={setTableId} />
 
-      <div className="flex max-h-[45dvh] min-h-[120px] flex-1 flex-col gap-1.5 overflow-y-auto pr-1 md:max-h-none md:min-h-0">
+      <div className="flex flex-col gap-1.5 md:min-h-0 md:flex-1 md:overflow-y-auto md:pr-1">
         {cart.length === 0 ? (
           <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={t('order.cartEmpty')} />
         ) : (
@@ -86,7 +88,7 @@ export function OrderCart({ editor }: Props) {
                 {/* One row: name + unit price, quantity stepper, line total, delete */}
                 <div className="flex items-center gap-2">
                   <div className="flex min-w-0 flex-1 flex-col leading-tight">
-                    <Typography.Text strong className="truncate">
+                    <Typography.Text strong className="md:truncate">
                       {line.drinkName} ({line.size})
                     </Typography.Text>
                     <Typography.Text type="secondary" className="text-xs">

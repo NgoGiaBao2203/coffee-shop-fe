@@ -69,7 +69,7 @@ function InvoiceEditModalBody({ open, onClose, record, onSubmit, loading = false
       mask={{ closable: !loading }}
       // The modal follows the screen height: header and footer stay, the lists inside scroll
       classNames={{
-        container: 'flex! max-h-[calc(100dvh-32px)] flex-col md:h-[calc(100dvh-32px)]',
+        container: 'flex! h-[calc(100dvh-32px)] flex-col',
         body: 'flex min-h-0 flex-1 flex-col overflow-y-auto',
       }}
       footer={

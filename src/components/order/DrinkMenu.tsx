@@ -73,8 +73,11 @@ export function DrinkMenu({ editor }: Props) {
   };
 
   return (
-    <div className="flex min-h-0 flex-col gap-2">
-      <Typography.Text strong>{t('order.menu')}</Typography.Text>
+    <div className="flex min-h-0 flex-1 flex-col gap-2">
+      {/* Phones show this title in the tabs of OrderEditor */}
+      <Typography.Text strong className="max-md:hidden">
+        {t('order.menu')}
+      </Typography.Text>
       <SearchInput
         size="middle"
         onSearch={(value) => void handleDrinkSearch(value)}
@@ -87,10 +90,10 @@ export function DrinkMenu({ editor }: Props) {
         value={activeCategoryId ?? ALL_CATEGORIES}
         onChange={(value) => setCategoryId(value || undefined)}
         options={[{ value: ALL_CATEGORIES, label: t('order.allCategories') }, ...categories]}
-        className="flex-nowrap! shrink-0 overflow-x-auto pb-1"
+        className="flex-nowrap! shrink-0 overflow-x-auto pb-1 max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden"
       />
 
-      <div className="max-h-[55dvh] min-h-[160px] overflow-y-auto pr-1 md:max-h-none md:min-h-0 md:flex-1">
+      <div className="min-h-0 flex-1 overflow-y-auto pr-1">
         {isMenuLoading && (
           <div className="flex justify-center py-8">
             <Spin />

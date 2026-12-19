@@ -87,6 +87,7 @@
     "menuEmpty": "Không có đồ uống đang bán",
     "menuEmptySearch": "Không tìm thấy đồ uống phù hợp với từ khóa tìm kiếm.",
     "cart": "Đơn hàng",
+    "cartTab": "Bàn & món ({{count}})",
     "cartEmpty": "Chưa chọn đồ uống nào",
     "table": "Bàn",
     "tableFilterPlaceholder": "Lọc theo số bàn",
