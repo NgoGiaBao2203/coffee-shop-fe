@@ -24,7 +24,7 @@ const DEFAULT_PARAMS: StaffListParams = {
   roleId: '',
   branchShopId: '',
   search: '',
-  sortBy: 'profileId',
+  sortBy: 'fullName',
   sortDirection: 'ASC',
 };
 

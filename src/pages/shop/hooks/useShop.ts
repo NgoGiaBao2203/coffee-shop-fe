@@ -7,7 +7,7 @@ const DEFAULT_PARAMS: SearchShopRequest = {
   page: 1,
   size: 10,
   search: '',
-  sortBy: 'shopId',
+  sortBy: 'shopName',
   sortDirection: 'ASC',
 };
 
@@ -35,7 +35,7 @@ export function useShop(initialPage = 1, initialSize = 10) {
           page: currentParams.page,
           size: currentParams.size,
           search: currentParams.search?.trim() || undefined,
-          sortBy: currentParams.sortBy || 'shopId',
+          sortBy: currentParams.sortBy || 'shopName',
           sortDirection: currentParams.sortDirection || 'ASC',
         };
 
