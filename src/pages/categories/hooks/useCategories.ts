@@ -20,7 +20,7 @@ const DEFAULT_PARAMS: CategoryListParams = {
   shopId: '',
   search: '',
   // Default sortBy
-  sortBy: 'drinkCategoryId',
+  sortBy: 'categoryName',
   sortDirection: 'ASC',
 };
 
