@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ROLES } from '@/permission/roles';
 import { SubmitButtons } from '@/components/button/SubmitButtons';
 import { useFormApiError } from '@/hooks/useFormApiError';
+import { DigitInput } from '@/components/form/DigitInput';
 import {
   getRequiredPhoneNumberRules,
   getStaffEmailRules,
@@ -116,7 +117,7 @@ export function StaffCreateModal({
             normalize={normalizePhoneNumber}
             rules={getRequiredPhoneNumberRules(t)}
           >
-            <Input maxLength={11} />
+            <DigitInput maxLength={11} />
           </Form.Item>
 
           <Form.Item name="email" label={t('staffs.email')} rules={getStaffEmailRules(t)}>

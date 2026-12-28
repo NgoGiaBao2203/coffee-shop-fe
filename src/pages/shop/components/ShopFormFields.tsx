@@ -1,5 +1,6 @@
 import { Form, Input } from 'antd';
 import { useTranslation } from 'react-i18next';
+import { DigitInput } from '@/components/form/DigitInput';
 import { getPhoneNumberRule, normalizePhoneNumber } from '@/utils/formRules';
 
 // Shop name, phone and address inputs shared by the create and edit modals
@@ -33,7 +34,7 @@ export function ShopFormFields() {
           getPhoneNumberRule(t),
         ]}
       >
-        <Input placeholder={t('shops.phoneNumberPlaceholder')} maxLength={11} />
+        <DigitInput placeholder={t('shops.phoneNumberPlaceholder')} maxLength={11} />
       </Form.Item>
 
       <div className="col-span-2">

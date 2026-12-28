@@ -1,7 +1,8 @@
-import type { KeyboardEvent } from 'react';
+import type { CompositionEvent, InputEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Empty, Input, InputNumber, Typography } from 'antd';
 import type { OrderEditorState } from '@/hooks/useOrderEditor';
+import { DIGIT_INPUT_PROPS, keepDigits, refreshInput } from '@/utils/digitInput';
 import { formatPrice } from '@/utils/formatPrice';
 import { DeleteIconButton } from '@/components/button/ActionIconButtons';
 import { TablePicker } from './TablePicker';
@@ -9,34 +10,20 @@ import { TablePicker } from './TablePicker';
 // Quantity range of one line (items[].quantity in POST /invoice/create, PUT /invoice/edit)
 const ORDER_MIN_QUANTITY = 1;
 const ORDER_MAX_QUANTITY = 100;
-// The quantity has at most 3 digits ("100")
-const QUANTITY_MAX_DIGITS = 3;
-// Keys still allowed in the quantity box besides digits
-const QUANTITY_EDIT_KEYS = new Set([
-  'Backspace',
-  'Delete',
-  'Tab',
-  'Enter',
-  'Home',
-  'End',
-  'ArrowLeft',
-  'ArrowRight',
-  'ArrowUp',
-  'ArrowDown',
-]);
 
-// Block letters and symbols in the quantity box (copy / paste shortcuts still work)
-function blockNonDigitKey(event: KeyboardEvent<HTMLInputElement>) {
-  const isShortcut = event.ctrlKey || event.metaKey;
-
-  if (!isShortcut && !/^\d$/.test(event.key) && !QUANTITY_EDIT_KEYS.has(event.key)) {
-    event.preventDefault();
-  }
+// Drop letters left by the IME before antd reads the box
+function cleanComposedQuantity(event: CompositionEvent<HTMLInputElement>) {
+  event.currentTarget.value = keepDigits(event.currentTarget.value);
 }
 
-// Keep only the first 3 digits of a typed or pasted value (empty box = NaN, not 0)
+// Block text sent without a key press (late IME text, screen keyboards)
+function blockNonDigitText(event: InputEvent<HTMLInputElement>) {
+  if (/\D/.test(event.data)) event.preventDefault();
+}
+
+// Keep only the digits of a typed or pasted value (empty box = NaN, not 0)
 function parseQuantity(text?: string): number {
-  const digits = (text ?? '').replaceAll(/\D/g, '').slice(0, QUANTITY_MAX_DIGITS);
+  const digits = keepDigits(text);
 
   return digits ? Number(digits) : Number.NaN;
 }
@@ -56,6 +43,7 @@ export function OrderCart({ editor }: Props) {
     itemErrors,
     setTableId,
     handleQuantityChange,
+    handleQuantityOverMax,
     handleNoteChange,
     handleRemoveItem,
   } = editor;
@@ -101,14 +89,18 @@ export function OrderCart({ editor }: Props) {
                     size="small"
                     min={ORDER_MIN_QUANTITY}
                     max={ORDER_MAX_QUANTITY}
-                    maxLength={QUANTITY_MAX_DIGITS}
                     precision={0}
                     value={line.quantity}
-                    formatter={(val) =>
-                      `${val ?? ''}`.replace(/\D/g, '').slice(0, QUANTITY_MAX_DIGITS)
-                    }
                     parser={parseQuantity}
-                    onKeyDown={blockNonDigitKey}
+                    {...DIGIT_INPUT_PROPS}
+                    // Over the max: warn, then antd puts the max back when the box is left
+                    onInputCapture={({ currentTarget }) => {
+                      if (!(parseQuantity(currentTarget.value) > ORDER_MAX_QUANTITY)) return;
+                      handleQuantityOverMax();
+                      refreshInput(currentTarget);
+                    }}
+                    onBeforeInput={blockNonDigitText}
+                    onCompositionEnd={cleanComposedQuantity}
                     status={error ? 'error' : undefined}
                     onChange={(value) =>
                       handleQuantityChange(line.drinkDetailId, value ?? ORDER_MIN_QUANTITY)

@@ -211,7 +211,7 @@ export function useOrderEditor(open: boolean, shopId: string, initialOrder?: Ord
     const existingLine = cart.find((line) => line.drinkDetailId === variant.drinkDetailId);
 
     if (existingLine && existingLine.quantity >= ORDER_MAX_QUANTITY) {
-      toast.warning(t('order.quantityMax', { max: ORDER_MAX_QUANTITY }));
+      handleQuantityOverMax();
       return;
     }
 
@@ -252,6 +252,9 @@ export function useOrderEditor(open: boolean, shopId: string, initialOrder?: Ord
     clearServerItemError(drinkDetailId);
     updateLine(drinkDetailId, { quantity });
   };
+
+  const handleQuantityOverMax = () =>
+    toast.warning(t('order.quantityMax', { max: ORDER_MAX_QUANTITY }), { key: 'quantityMax' });
 
   const handleNoteChange = (drinkDetailId: string, note: string) =>
     updateLine(drinkDetailId, { note });
@@ -353,6 +356,7 @@ export function useOrderEditor(open: boolean, shopId: string, initialOrder?: Ord
     handleDrinkSearch,
     handleAddItem,
     handleQuantityChange,
+    handleQuantityOverMax,
     handleNoteChange,
     handleRemoveItem,
     reset,

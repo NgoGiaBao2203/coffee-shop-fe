@@ -1,8 +1,8 @@
 import { Form, Input, Select } from 'antd';
-import type { InputRef } from 'antd';
 import { PlusOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
-import { useLayoutEffect, useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react';
+import { DigitInput } from '@/components/form/DigitInput';
+import { cleanWholeNumber } from '@/utils/digitInput';
 import type { CategorySelectOption } from '../types';
 import { DRINK_SIZES, type DrinkSize } from '../constants';
 
@@ -145,30 +145,6 @@ export function DrinkUploadAction() {
 
 const THOUSANDS_SEPARATOR = '.';
 
-interface PriceInputProps {
-  readonly value?: string;
-  readonly onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
-}
-
-// Remove non-digit characters and leading zeros
-function cleanPriceDigits(value: string): string {
-  let digits = '';
-
-  for (const character of value) {
-    if (character >= '0' && character <= '9') {
-      digits += character;
-    }
-  }
-
-  let firstNonZeroIndex = 0;
-
-  while (firstNonZeroIndex < digits.length - 1 && digits[firstNonZeroIndex] === '0') {
-    firstNonZeroIndex += 1;
-  }
-
-  return digits.slice(firstNonZeroIndex);
-}
-
 // Format price with thousands separators
 function formatPriceWithDots(value: string): string {
   if (!value) return '';
@@ -184,97 +160,6 @@ function formatPriceWithDots(value: string): string {
   }
 
   return formattedValue;
-}
-
-function PriceInput({ value = '', onChange }: PriceInputProps) {
-  const inputRef = useRef<InputRef>(null);
-
-  // Store caret position based on digit index
-  const caretDigitPosition = useRef<number | null>(null);
-
-  // Trigger caret update after price formatting
-  const [caretUpdate, setCaretUpdate] = useState(0);
-
-  // Restore caret position after formatted value changes
-  useLayoutEffect(() => {
-    const targetDigitPosition = caretDigitPosition.current;
-    const input = inputRef.current?.input;
-
-    if (targetDigitPosition == null || !input) return;
-
-    let digitCount = 0;
-    let caretPosition = 0;
-
-    while (caretPosition < value.length && digitCount < targetDigitPosition) {
-      if (value[caretPosition] >= '0' && value[caretPosition] <= '9') {
-        digitCount += 1;
-      }
-
-      caretPosition += 1;
-    }
-
-    input.setSelectionRange(caretPosition, caretPosition);
-    caretDigitPosition.current = null;
-  }, [value, caretUpdate]);
-
-  // Track caret position before formatting input value
-  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const selectionStart = event.currentTarget.selectionStart ?? event.currentTarget.value.length;
-
-    caretDigitPosition.current = cleanPriceDigits(
-      event.currentTarget.value.slice(0, selectionStart),
-    ).length;
-
-    setCaretUpdate((revision) => revision + 1);
-    onChange?.(event);
-  };
-
-  return (
-    <Input
-      ref={inputRef}
-      value={value}
-      onChange={handleChange}
-      type="text"
-      inputMode="numeric"
-      onKeyDown={handlePriceKeyDown}
-      suffix="đ"
-      placeholder="35.000"
-    />
-  );
-}
-
-// Allow only numeric input and common editing keys
-function handlePriceKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-  if (
-    event.nativeEvent.isComposing ||
-    event.nativeEvent.key === 'Process' ||
-    event.nativeEvent.key === 'Unidentified'
-  ) {
-    return;
-  }
-
-  const allowedKeys = [
-    'Backspace',
-    'Delete',
-    'Tab',
-    'Escape',
-    'Enter',
-    'ArrowLeft',
-    'ArrowRight',
-    'Home',
-    'End',
-  ];
-
-  const hasShortcut =
-    (event.ctrlKey || event.metaKey) && ['a', 'c', 'v', 'x', 'z'].includes(event.key.toLowerCase());
-
-  const isDigit = /^\d$/.test(event.key);
-
-  if (allowedKeys.includes(event.key) || hasShortcut || isDigit) {
-    return;
-  }
-
-  event.preventDefault();
 }
 
 interface DrinkPriceFieldProps {
@@ -293,7 +178,7 @@ export function DrinkPriceField({ minExclusive = 1, invalidMessage }: DrinkPrice
     <Form.Item
       name="price"
       label={t('drinks.price')}
-      normalize={(value: string | number | undefined) => cleanPriceDigits(String(value ?? ''))}
+      normalize={cleanWholeNumber}
       getValueProps={(value: string | number | undefined) => ({
         value: formatPriceWithDots(String(value ?? '')),
       })}
@@ -320,7 +205,7 @@ export function DrinkPriceField({ minExclusive = 1, invalidMessage }: DrinkPrice
         },
       ]}
     >
-      <PriceInput />
+      <DigitInput suffix="đ" placeholder="35.000" />
     </Form.Item>
   );
 }

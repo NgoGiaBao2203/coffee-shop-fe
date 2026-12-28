@@ -1,6 +1,7 @@
 import { Form, Input, Select } from 'antd';
-import type { KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { DigitInput } from '@/components/form/DigitInput';
+import { cleanWholeNumber } from '@/utils/digitInput';
 import type { TableShopOption } from '../types';
 
 const isAllowedTableDescriptionCharacter = (character: string) =>
@@ -13,46 +14,6 @@ interface TableShopFieldProps {
   readonly disabled?: boolean;
 }
 
-function cleanTableNumber(value: string): string {
-  let digits = '';
-  for (const character of value) {
-    if (character >= '0' && character <= '9') digits += character;
-  }
-
-  let firstNonZeroIndex = 0;
-  while (firstNonZeroIndex < digits.length - 1 && digits[firstNonZeroIndex] === '0') {
-    firstNonZeroIndex += 1;
-  }
-
-  return digits.slice(firstNonZeroIndex);
-}
-
-function handleTableNumberKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-  if (
-    event.nativeEvent.isComposing ||
-    event.nativeEvent.key === 'Process' ||
-    event.nativeEvent.key === 'Unidentified'
-  ) {
-    return;
-  }
-
-  const allowedKeys = [
-    'Backspace',
-    'Delete',
-    'Tab',
-    'Escape',
-    'Enter',
-    'ArrowLeft',
-    'ArrowRight',
-    'Home',
-    'End',
-  ];
-  const hasShortcut =
-    (event.ctrlKey || event.metaKey) && ['a', 'c', 'v', 'x', 'z'].includes(event.key.toLowerCase());
-  if (allowedKeys.includes(event.key) || hasShortcut || /^\d$/.test(event.key)) return;
-  event.preventDefault();
-}
-
 export function TableNumberField() {
   const { t } = useTranslation();
 
@@ -60,7 +21,7 @@ export function TableNumberField() {
     <Form.Item
       name="tableNumber"
       label={t('tables.tableNumber')}
-      normalize={(value: string | number | undefined) => cleanTableNumber(String(value ?? ''))}
+      normalize={cleanWholeNumber}
       rules={[
         {
           validator: (_, value) => {
@@ -79,12 +40,7 @@ export function TableNumberField() {
         },
       ]}
     >
-      <Input
-        type="text"
-        inputMode="numeric"
-        onKeyDown={handleTableNumberKeyDown}
-        placeholder={t('tables.tableNumberPlaceholder')}
-      />
+      <DigitInput placeholder={t('tables.tableNumberPlaceholder')} />
     </Form.Item>
   );
 }
