@@ -35,7 +35,7 @@ export function useInvoices() {
   const toast = useToast();
   const { t } = useTranslation();
   const roleName = useAppSelector((state) => state.auth.profile?.roleName);
-  const profileFullName = useAppSelector((state) => state.auth.profile?.fullName);
+  const currentProfileId = useAppSelector((state) => state.auth.profile?.profileId);
   const isOwner = roleName === ROLES.OWNER;
   const isStaff = roleName === ROLES.STAFF;
 
@@ -170,10 +170,10 @@ export function useInvoices() {
   );
 
   // Edit / pay / cancel only for PENDING invoices; STAFF only on invoices they created
-  // (the list has no staff id, so compare the names; the backend still enforces it)
+  // (the backend checks this too)
   const canManageInvoice = (record: InvoiceItem) =>
     record.status === INVOICE_STATUS_NAME.PENDING &&
-    (!isStaff || (!!profileFullName && record.staffName === profileFullName));
+    (!isStaff || (!!currentProfileId && record.profileId === currentProfileId));
 
   // Every role can print any paid invoice of its shop (STAFF included, unlike pay / cancel)
   const canPrintInvoice = (record: InvoiceItem) => record.status === INVOICE_STATUS_NAME.COMPLETED;
