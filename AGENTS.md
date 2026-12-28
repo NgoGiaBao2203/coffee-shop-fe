@@ -89,6 +89,7 @@ Prefer these over ad-hoc implementations:
 | `TableGrid`, `AppColumnType` | [src/components/table/TableGrid.tsx](src/components/table/TableGrid.tsx) |
 | `SearchInput` | [src/components/search/SearchInput.tsx](src/components/search/SearchInput.tsx) |
 | `AppFormDrawer`, `FormFieldConfig` | [src/components/form/AppFormDrawer.tsx](src/components/form/AppFormDrawer.tsx) |
+| `DigitInput` (digits-only text box: phone, price, table number; safe with Vietnamese IME) | [src/components/form/DigitInput.tsx](src/components/form/DigitInput.tsx) |
 | `AppModal` (centered, destroyOnHidden) | [src/components/modal/AppModal.tsx](src/components/modal/AppModal.tsx) |
 | `SubmitButtons` (Cancel + Submit footer for modals/drawers) | [src/components/button/SubmitButtons.tsx](src/components/button/SubmitButtons.tsx) |
 | `CloseButton` (right-aligned Close footer for read-only drawers/modals) | [src/components/button/CloseButton.tsx](src/components/button/CloseButton.tsx) |

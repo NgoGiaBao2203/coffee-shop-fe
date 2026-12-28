@@ -5,14 +5,17 @@ type NotificationType = 'success' | 'error' | 'warning' | 'info';
 interface NotifyOptions {
   title?: string;
   duration?: number;
+  /** Toasts with the same key replace each other */
+  key?: string;
 }
 
 export function useToast() {
   const { notification } = App.useApp();
 
   const show = (type: NotificationType, description: string, options: NotifyOptions = {}) => {
-    const { title, duration = 3 } = options;
+    const { title, duration = 3, key } = options;
     notification[type]({
+      key,
       title: title,
       description,
       duration,

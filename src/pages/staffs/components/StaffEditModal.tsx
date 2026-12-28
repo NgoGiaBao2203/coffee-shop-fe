@@ -5,6 +5,7 @@ import { ROLES } from '@/permission/roles';
 import type { EditStaffRequest, StaffItem } from '../types';
 import { SubmitButtons } from '@/components/button/SubmitButtons';
 import { useFormApiError } from '@/hooks/useFormApiError';
+import { DigitInput } from '@/components/form/DigitInput';
 import {
   getRequiredPhoneNumberRules,
   getStaffFullNameRules,
@@ -152,7 +153,7 @@ export function StaffEditModal({
             normalize={normalizePhoneNumber}
             rules={getRequiredPhoneNumberRules(t)}
           >
-            <Input maxLength={11} />
+            <DigitInput maxLength={11} />
           </Form.Item>
 
           <Form.Item

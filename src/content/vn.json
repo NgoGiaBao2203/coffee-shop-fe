@@ -386,8 +386,6 @@
   "tables": {
     "title": "Quản Lý Bàn",
     "searchPlaceholder": "Tìm kiếm theo số bàn, mô tả...",
-    "searchMaxLength": "Từ khóa tìm kiếm không được vượt quá 100 ký tự.",
-    "searchInvalid": "Từ khóa tìm kiếm chứa ký tự không hợp lệ.",
     "emptySearch": "Không tìm thấy bàn nào phù hợp với từ khóa tìm kiếm.",
     "filterStatus": "Lọc trạng thái",
     "filterShop": "Lọc chi nhánh",
