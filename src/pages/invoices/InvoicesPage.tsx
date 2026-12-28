@@ -12,6 +12,7 @@ import { useConfirmModal } from '@/components/modal/ConfirmModal';
 import { InvoiceEditModal } from './components/InvoiceEditModal';
 import { InvoicePayModal } from './components/InvoicePayModal';
 import { InvoiceStatusTag } from './components/InvoiceStatusTag';
+import { useSearchValidation } from '@/hooks/useSearchValidation';
 import { useInvoices } from './hooks/useInvoices';
 import type { InvoiceItem } from './types';
 import { CloseButton } from '@/components/button/CloseButton';
@@ -45,6 +46,7 @@ const formatDate = (value: unknown) =>
 export function InvoicesPage() {
   const { t } = useTranslation();
   const { showError } = useNotifyModal();
+  const validateSearch = useSearchValidation();
   const roleName = useAppSelector((state) => state.auth.profile?.roleName);
   const isOwner = roleName === ROLES.OWNER;
 
@@ -251,7 +253,7 @@ export function InvoicesPage() {
       <PageToolbar
         search={
           <SearchInput
-            onSearch={handleSearch}
+            onSearch={(keyword) => validateSearch(keyword) && handleSearch(keyword)}
             loading={searchLoading}
             placeholder={t('invoices.searchPlaceholder')}
           />

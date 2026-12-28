@@ -88,7 +88,7 @@ export function useStaffs() {
 
   const handleSearch = (search: string) => {
     setIsSearch(true);
-    setParams((prev) => ({ ...prev, search, page: 1 }));
+    setParams((prev) => ({ ...prev, search: search.trim(), page: 1 }));
   };
 
   const handleRoleFilter = (roleId: string) => {
