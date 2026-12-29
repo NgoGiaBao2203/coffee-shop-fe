@@ -7,7 +7,7 @@ import { getDrinkDetailApi, getDrinksApi } from '@/pages/drinks/api/drinksAPI';
 import { isDrinkActive } from '@/pages/drinks/constants';
 import type { DrinkItem, DrinkVariantItem } from '@/pages/drinks/types';
 import { getTablesApi } from '@/pages/tables/api/tablesApi';
-import type { TableItem } from '@/pages/tables/types';
+import { TABLE_STATUS, type TableItem } from '@/pages/tables/types';
 import type { OrderCartLine, OrderInitialValues, OrderPayload } from '@/types/order';
 import { getApiErrorCode, getApiErrorMessage } from '@/utils/apiError';
 import { getOrderItemErrors } from '@/utils/orderItemErrors';
@@ -16,8 +16,20 @@ import { getResponseMessage } from '@/utils/getResponseMessage';
 // Max quantity of one line (items[].quantity in POST /invoice/create, PUT /invoice/edit)
 const ORDER_MAX_QUANTITY = 100;
 
-// Table status 1 = available (matches the backend check when saving an invoice)
-const TABLE_AVAILABLE_STATUS = 1;
+// Tables that can take an order (same check as the backend)
+const ORDER_TABLE_STATUSES = [TABLE_STATUS.AVAILABLE, TABLE_STATUS.RESERVED];
+
+// Load free and reserved tables of the shop, sorted by number.
+// The API takes one status, so there is one call for each status.
+async function fetchOrderTables(shopId: string): Promise<TableItem[]> {
+  const responses = await Promise.all(
+    ORDER_TABLE_STATUSES.map((status) => getTablesApi({ page: 1, size: 100, shopId, status })),
+  );
+
+  return responses
+    .flatMap((response) => response.items ?? [])
+    .sort((a, b) => a.tableNumber - b.tableNumber);
+}
 
 // Sellable drinks of the shop via POST /drinks (search runs on the backend).
 // shopId is empty for non-OWNER roles, the backend resolves their shop.
@@ -60,7 +72,7 @@ export function useOrderEditor(open: boolean, shopId: string, initialOrder?: Ord
   // Quantity errors returned by the backend, keyed by drinkDetailId
   const [serverItemErrors, setServerItemErrors] = useState<Record<string, string>>({});
 
-  // Load sellable drinks via the drinks API, then available tables of that drink's shop
+  // Load sellable drinks via the drinks API, then free and reserved tables of that drink's shop
   useEffect(() => {
     if (!open) return;
 
@@ -87,18 +99,11 @@ export function useOrderEditor(open: boolean, shopId: string, initialOrder?: Ord
         if (isMounted) toast.error(t('order.loadError'));
       }
 
-      // 2. Available tables of the shop (a failure here must not hide the menu)
+      // 2. Free and reserved tables of the shop (a failure here must not hide the menu)
       try {
-        const tableResponse = targetShopId
-          ? await getTablesApi({
-              page: 1,
-              size: 100,
-              shopId: targetShopId,
-              status: TABLE_AVAILABLE_STATUS,
-            })
-          : null;
+        const orderTables = targetShopId ? await fetchOrderTables(targetShopId) : [];
 
-        if (isMounted) setTables(tableResponse?.items ?? []);
+        if (isMounted) setTables(orderTables);
       } catch (error) {
         console.error('Failed to load order tables:', error);
         if (isMounted) toast.error(t('order.loadError'));
@@ -116,15 +121,17 @@ export function useOrderEditor(open: boolean, shopId: string, initialOrder?: Ord
 
   // Table options; the table of an edited order is busy, so it is added back to the list
   const tableOptions = useMemo(() => {
-    const options = tables.map(({ tableId: value, tableNumber }) => ({
+    const options = tables.map(({ tableId: value, tableNumber, status }) => ({
       value,
       label: `${t('order.table')} ${tableNumber}`,
+      isReserved: status === TABLE_STATUS.RESERVED,
     }));
 
     if (initialOrder && !tables.some((table) => table.tableId === initialOrder.tableId)) {
       options.unshift({
         value: initialOrder.tableId,
         label: `${t('order.table')} ${initialOrder.tableNumber ?? ''}`.trim(),
+        isReserved: false,
       });
     }
 

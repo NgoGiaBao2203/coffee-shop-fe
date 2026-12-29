@@ -31,6 +31,7 @@ export interface InvoiceItem {
   invoiceCode?: string;
   shopId: string;
   tableId?: string;
+  profileId: string;
   shopName: string;
   staffName: string | null;
   tableNumber: number | null;
