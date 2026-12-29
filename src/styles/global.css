@@ -1,5 +1,10 @@
 @import 'tailwindcss';
 
+/* Light theme only: stops browsers from darkening the page on their own */
+:root {
+  color-scheme: only light;
+}
+
 /* TableGrid: keep table body at full height even when rows are few */
 .table-grid-wrapper .ant-table-body {
   min-height: calc(100vh - 330px);
