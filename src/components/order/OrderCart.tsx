@@ -30,10 +30,11 @@ function parseQuantity(text?: string): number {
 
 interface Props {
   readonly editor: OrderEditorState;
+  readonly alignWithHeader?: boolean;
 }
 
 // Order panel: table picker and cart lines (quantity stepper + note); the total is OrderTotal
-export function OrderCart({ editor }: Props) {
+export function OrderCart({ editor, alignWithHeader = false }: Props) {
   const { t } = useTranslation();
   const {
     tableOptions,
@@ -51,7 +52,9 @@ export function OrderCart({ editor }: Props) {
   return (
     // Phones: the whole panel scrolls. md+: only the cart lines scroll, a border splits it from the menu
     <div className="flex min-h-0 flex-1 flex-col gap-2 border-gray-200 max-md:overflow-y-auto md:border-l md:pl-4">
-      <div className="flex items-center justify-between">
+      <div
+        className={`flex shrink-0 items-center justify-between ${alignWithHeader ? 'md:min-h-6' : ''}`}
+      >
         <Typography.Text strong className="max-md:hidden">
           {t('order.cart')}
         </Typography.Text>
@@ -73,13 +76,13 @@ export function OrderCart({ editor }: Props) {
                 key={line.drinkDetailId}
                 className="flex shrink-0 flex-col gap-1 rounded-md border border-gray-200 bg-white px-2 py-1.5"
               >
-                {/* One row: name + unit price, quantity stepper, line total, delete */}
-                <div className="flex items-center gap-2">
-                  <div className="flex min-w-0 flex-1 flex-col leading-tight">
+                {/* One row: name + unit price, quantity stepper, line total, delete (tablets: name on its own row) */}
+                <div className="flex items-center gap-2 md:max-lg:flex-wrap md:max-lg:justify-between">
+                  <div className="flex min-w-0 flex-1 flex-col leading-tight md:max-lg:basis-full">
                     <Typography.Text strong className="md:truncate">
                       {line.drinkName} ({line.size})
                     </Typography.Text>
-                    <Typography.Text type="secondary" className="text-xs">
+                    <Typography.Text type="secondary" className="text-xs whitespace-nowrap">
                       {formatPrice(line.unitPrice)}
                     </Typography.Text>
                   </div>

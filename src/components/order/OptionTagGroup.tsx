@@ -4,6 +4,7 @@ import { Tag } from 'antd';
 interface OptionTagGroupOption {
   value: string;
   label: ReactNode;
+  className?: string;
 }
 
 interface Props {

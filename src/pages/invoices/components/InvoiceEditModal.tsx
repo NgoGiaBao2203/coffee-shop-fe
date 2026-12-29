@@ -73,9 +73,8 @@ function InvoiceEditModalBody({ open, onClose, record, onSubmit, loading = false
         body: 'flex min-h-0 flex-1 flex-col overflow-y-auto',
       }}
       footer={
-        // Total right above the submit buttons
-        <div className="flex flex-col gap-2">
-          <OrderTotal totalAmount={editor.totalAmount} />
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
+          <OrderTotal inline totalAmount={editor.totalAmount} />
           <div className="flex justify-end gap-2">
             <SubmitButtons
               onCancel={onClose}
